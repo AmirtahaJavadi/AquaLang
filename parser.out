@@ -1,0 +1,3138 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    INVALID_TOKEN
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> declaration_list
+Rule 2     declaration_list -> declaration_list declaration
+Rule 3     declaration_list -> declaration
+Rule 4     declaration -> var_decl
+Rule 5     declaration -> func_decl
+Rule 6     var_decl -> type IDENTIFIER SEMICOLON
+Rule 7     var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON
+Rule 8     type -> INT_KEYWORD
+Rule 9     type -> FLOAT_KEYWORD
+Rule 10    type -> BOOL_KEYWORD
+Rule 11    type -> CHAR_KEYWORD
+Rule 12    type -> STRING_KEYWORD
+Rule 13    func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block
+Rule 14    param_list_opt -> param_list
+Rule 15    param_list_opt -> empty
+Rule 16    param_list -> param_list COMMA param
+Rule 17    param_list -> param
+Rule 18    param -> type IDENTIFIER
+Rule 19    block -> LCBRACE statement_list RCBRACE
+Rule 20    statement_list -> statement_list statement
+Rule 21    statement_list -> empty
+Rule 22    statement -> var_decl
+Rule 23    statement -> assignment SEMICOLON
+Rule 24    statement -> if_stmt
+Rule 25    statement -> while_stmt
+Rule 26    statement -> for_stmt
+Rule 27    statement -> io_stmt SEMICOLON
+Rule 28    statement -> return_stmt SEMICOLON
+Rule 29    statement -> break_stmt SEMICOLON
+Rule 30    statement -> continue_stmt SEMICOLON
+Rule 31    statement -> block
+Rule 32    assignment -> location ASSIGN_OP expr
+Rule 33    location -> IDENTIFIER
+Rule 34    location -> IDENTIFIER LBRACKET expr RBRACKET
+Rule 35    if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt
+Rule 36    elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part
+Rule 37    elif_part -> empty
+Rule 38    else_part_opt -> ELSE_KEYWORD block
+Rule 39    else_part_opt -> empty
+Rule 40    while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block
+Rule 41    for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block
+Rule 42    io_stmt -> PRINT_KEYWORD LPAREN expr RPAREN
+Rule 43    io_stmt -> INPUT_KEYWORD LPAREN IDENTIFIER RPAREN
+Rule 44    return_stmt -> RETURN_KEYWORD expr_opt
+Rule 45    expr_opt -> expr
+Rule 46    expr_opt -> empty
+Rule 47    break_stmt -> BREAK_KEYWORD
+Rule 48    continue_stmt -> CONTINUE_KEYWORD
+Rule 49    expr -> expr bin_op expr
+Rule 50    expr -> LPAREN expr RPAREN
+Rule 51    expr -> unary_op expr
+Rule 52    expr -> literal
+Rule 53    expr -> location
+Rule 54    expr -> func_call
+Rule 55    func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN
+Rule 56    arg_list_opt -> arg_list
+Rule 57    arg_list_opt -> empty
+Rule 58    arg_list -> arg_list COMMA expr
+Rule 59    arg_list -> expr
+Rule 60    bin_op -> arith_op
+Rule 61    bin_op -> rel_op
+Rule 62    bin_op -> eq_op
+Rule 63    bin_op -> cond_op
+Rule 64    arith_op -> PLUS_OP
+Rule 65    arith_op -> MINUS_OP
+Rule 66    arith_op -> MUL_OP
+Rule 67    arith_op -> DIVIDE_OP
+Rule 68    arith_op -> MOD_OP
+Rule 69    rel_op -> LESS_OP
+Rule 70    rel_op -> LESSEQ_OP
+Rule 71    rel_op -> GREATER_OP
+Rule 72    rel_op -> GREATEQ_OP
+Rule 73    eq_op -> EQUAL_OP
+Rule 74    eq_op -> NOT_EQUAL_OP
+Rule 75    cond_op -> LOGIC_AND_OP
+Rule 76    cond_op -> LOGIC_OR_OP
+Rule 77    unary_op -> MINUS_OP
+Rule 78    unary_op -> NOT_SYMBOL
+Rule 79    literal -> INTEGER
+Rule 80    literal -> FLOAT_LITERAL
+Rule 81    literal -> BOOLEAN_LITERAL
+Rule 82    literal -> CHAR_LITERAL
+Rule 83    literal -> STRING_LITERAL
+Rule 84    empty -> <empty>
+
+Terminals, with rules where they appear
+
+ASSIGN_OP            : 32
+BOOLEAN_LITERAL      : 81
+BOOL_KEYWORD         : 10
+BREAK_KEYWORD        : 47
+CHAR_KEYWORD         : 11
+CHAR_LITERAL         : 82
+COMMA                : 16 58
+CONTINUE_KEYWORD     : 48
+DIVIDE_OP            : 67
+ELIF_KEYWORD         : 36
+ELSE_KEYWORD         : 38
+EQUAL_OP             : 73
+FLOAT_KEYWORD        : 9
+FLOAT_LITERAL        : 80
+FOR_KEYWORD          : 41
+FUNC_KEYWORD         : 13
+GREATEQ_OP           : 72
+GREATER_OP           : 71
+IDENTIFIER           : 6 7 13 18 33 34 43 55
+IF_KEYWORD           : 35
+INPUT_KEYWORD        : 43
+INTEGER              : 7 79
+INT_KEYWORD          : 8
+INVALID_TOKEN        : 
+LBRACKET             : 7 34
+LCBRACE              : 19
+LESSEQ_OP            : 70
+LESS_OP              : 69
+LOGIC_AND_OP         : 75
+LOGIC_OR_OP          : 76
+LPAREN               : 13 35 36 40 41 42 43 50 55
+MINUS_OP             : 65 77
+MOD_OP               : 68
+MUL_OP               : 66
+NOT_EQUAL_OP         : 74
+NOT_SYMBOL           : 78
+PLUS_OP              : 64
+PRINT_KEYWORD        : 42
+RBRACKET             : 7 34
+RCBRACE              : 19
+RETURN_KEYWORD       : 44
+RPAREN               : 13 35 36 40 41 42 43 50 55
+SEMICOLON            : 6 7 23 27 28 29 30 41 41
+STRING_KEYWORD       : 12
+STRING_LITERAL       : 83
+WHILE_KEYWORD        : 40
+error                : 
+
+Nonterminals, with rules where they appear
+
+arg_list             : 56 58
+arg_list_opt         : 55
+arith_op             : 60
+assignment           : 23 41 41
+bin_op               : 49
+block                : 13 31 35 36 38 40 41
+break_stmt           : 29
+cond_op              : 63
+continue_stmt        : 30
+declaration          : 2 3
+declaration_list     : 1 2
+elif_part            : 35 36
+else_part_opt        : 35
+empty                : 15 21 37 39 46 57
+eq_op                : 62
+expr                 : 32 34 35 36 40 41 42 45 49 49 50 51 58 59
+expr_opt             : 44
+for_stmt             : 26
+func_call            : 54
+func_decl            : 5
+if_stmt              : 24
+io_stmt              : 27
+literal              : 52
+location             : 32 53
+param                : 16 17
+param_list           : 14 16
+param_list_opt       : 13
+program              : 0
+rel_op               : 61
+return_stmt          : 28
+statement            : 20
+statement_list       : 19 20
+type                 : 6 7 18
+unary_op             : 51
+var_decl             : 4 22
+while_stmt           : 25
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . declaration_list
+    (2) declaration_list -> . declaration_list declaration
+    (3) declaration_list -> . declaration
+    (4) declaration -> . var_decl
+    (5) declaration -> . func_decl
+    (6) var_decl -> . type IDENTIFIER SEMICOLON
+    (7) var_decl -> . type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON
+    (13) func_decl -> . FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block
+    (8) type -> . INT_KEYWORD
+    (9) type -> . FLOAT_KEYWORD
+    (10) type -> . BOOL_KEYWORD
+    (11) type -> . CHAR_KEYWORD
+    (12) type -> . STRING_KEYWORD
+
+    FUNC_KEYWORD    shift and go to state 7
+    INT_KEYWORD     shift and go to state 8
+    FLOAT_KEYWORD   shift and go to state 9
+    BOOL_KEYWORD    shift and go to state 10
+    CHAR_KEYWORD    shift and go to state 11
+    STRING_KEYWORD  shift and go to state 12
+
+    program                        shift and go to state 1
+    declaration_list               shift and go to state 2
+    declaration                    shift and go to state 3
+    var_decl                       shift and go to state 4
+    func_decl                      shift and go to state 5
+    type                           shift and go to state 6
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> declaration_list .
+    (2) declaration_list -> declaration_list . declaration
+    (4) declaration -> . var_decl
+    (5) declaration -> . func_decl
+    (6) var_decl -> . type IDENTIFIER SEMICOLON
+    (7) var_decl -> . type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON
+    (13) func_decl -> . FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block
+    (8) type -> . INT_KEYWORD
+    (9) type -> . FLOAT_KEYWORD
+    (10) type -> . BOOL_KEYWORD
+    (11) type -> . CHAR_KEYWORD
+    (12) type -> . STRING_KEYWORD
+
+    $end            reduce using rule 1 (program -> declaration_list .)
+    FUNC_KEYWORD    shift and go to state 7
+    INT_KEYWORD     shift and go to state 8
+    FLOAT_KEYWORD   shift and go to state 9
+    BOOL_KEYWORD    shift and go to state 10
+    CHAR_KEYWORD    shift and go to state 11
+    STRING_KEYWORD  shift and go to state 12
+
+    declaration                    shift and go to state 13
+    var_decl                       shift and go to state 4
+    func_decl                      shift and go to state 5
+    type                           shift and go to state 6
+
+state 3
+
+    (3) declaration_list -> declaration .
+
+    FUNC_KEYWORD    reduce using rule 3 (declaration_list -> declaration .)
+    INT_KEYWORD     reduce using rule 3 (declaration_list -> declaration .)
+    FLOAT_KEYWORD   reduce using rule 3 (declaration_list -> declaration .)
+    BOOL_KEYWORD    reduce using rule 3 (declaration_list -> declaration .)
+    CHAR_KEYWORD    reduce using rule 3 (declaration_list -> declaration .)
+    STRING_KEYWORD  reduce using rule 3 (declaration_list -> declaration .)
+    $end            reduce using rule 3 (declaration_list -> declaration .)
+
+
+state 4
+
+    (4) declaration -> var_decl .
+
+    FUNC_KEYWORD    reduce using rule 4 (declaration -> var_decl .)
+    INT_KEYWORD     reduce using rule 4 (declaration -> var_decl .)
+    FLOAT_KEYWORD   reduce using rule 4 (declaration -> var_decl .)
+    BOOL_KEYWORD    reduce using rule 4 (declaration -> var_decl .)
+    CHAR_KEYWORD    reduce using rule 4 (declaration -> var_decl .)
+    STRING_KEYWORD  reduce using rule 4 (declaration -> var_decl .)
+    $end            reduce using rule 4 (declaration -> var_decl .)
+
+
+state 5
+
+    (5) declaration -> func_decl .
+
+    FUNC_KEYWORD    reduce using rule 5 (declaration -> func_decl .)
+    INT_KEYWORD     reduce using rule 5 (declaration -> func_decl .)
+    FLOAT_KEYWORD   reduce using rule 5 (declaration -> func_decl .)
+    BOOL_KEYWORD    reduce using rule 5 (declaration -> func_decl .)
+    CHAR_KEYWORD    reduce using rule 5 (declaration -> func_decl .)
+    STRING_KEYWORD  reduce using rule 5 (declaration -> func_decl .)
+    $end            reduce using rule 5 (declaration -> func_decl .)
+
+
+state 6
+
+    (6) var_decl -> type . IDENTIFIER SEMICOLON
+    (7) var_decl -> type . IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON
+
+    IDENTIFIER      shift and go to state 14
+
+
+state 7
+
+    (13) func_decl -> FUNC_KEYWORD . IDENTIFIER LPAREN param_list_opt RPAREN block
+
+    IDENTIFIER      shift and go to state 15
+
+
+state 8
+
+    (8) type -> INT_KEYWORD .
+
+    IDENTIFIER      reduce using rule 8 (type -> INT_KEYWORD .)
+
+
+state 9
+
+    (9) type -> FLOAT_KEYWORD .
+
+    IDENTIFIER      reduce using rule 9 (type -> FLOAT_KEYWORD .)
+
+
+state 10
+
+    (10) type -> BOOL_KEYWORD .
+
+    IDENTIFIER      reduce using rule 10 (type -> BOOL_KEYWORD .)
+
+
+state 11
+
+    (11) type -> CHAR_KEYWORD .
+
+    IDENTIFIER      reduce using rule 11 (type -> CHAR_KEYWORD .)
+
+
+state 12
+
+    (12) type -> STRING_KEYWORD .
+
+    IDENTIFIER      reduce using rule 12 (type -> STRING_KEYWORD .)
+
+
+state 13
+
+    (2) declaration_list -> declaration_list declaration .
+
+    FUNC_KEYWORD    reduce using rule 2 (declaration_list -> declaration_list declaration .)
+    INT_KEYWORD     reduce using rule 2 (declaration_list -> declaration_list declaration .)
+    FLOAT_KEYWORD   reduce using rule 2 (declaration_list -> declaration_list declaration .)
+    BOOL_KEYWORD    reduce using rule 2 (declaration_list -> declaration_list declaration .)
+    CHAR_KEYWORD    reduce using rule 2 (declaration_list -> declaration_list declaration .)
+    STRING_KEYWORD  reduce using rule 2 (declaration_list -> declaration_list declaration .)
+    $end            reduce using rule 2 (declaration_list -> declaration_list declaration .)
+
+
+state 14
+
+    (6) var_decl -> type IDENTIFIER . SEMICOLON
+    (7) var_decl -> type IDENTIFIER . LBRACKET INTEGER RBRACKET SEMICOLON
+
+    SEMICOLON       shift and go to state 16
+    LBRACKET        shift and go to state 17
+
+
+state 15
+
+    (13) func_decl -> FUNC_KEYWORD IDENTIFIER . LPAREN param_list_opt RPAREN block
+
+    LPAREN          shift and go to state 18
+
+
+state 16
+
+    (6) var_decl -> type IDENTIFIER SEMICOLON .
+
+    FUNC_KEYWORD    reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    INT_KEYWORD     reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    FLOAT_KEYWORD   reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    BOOL_KEYWORD    reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    CHAR_KEYWORD    reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    STRING_KEYWORD  reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    $end            reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    RCBRACE         reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    IF_KEYWORD      reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    WHILE_KEYWORD   reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    FOR_KEYWORD     reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    PRINT_KEYWORD   reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    INPUT_KEYWORD   reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    RETURN_KEYWORD  reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    BREAK_KEYWORD   reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    CONTINUE_KEYWORD reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    LCBRACE         reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+    IDENTIFIER      reduce using rule 6 (var_decl -> type IDENTIFIER SEMICOLON .)
+
+
+state 17
+
+    (7) var_decl -> type IDENTIFIER LBRACKET . INTEGER RBRACKET SEMICOLON
+
+    INTEGER         shift and go to state 19
+
+
+state 18
+
+    (13) func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN . param_list_opt RPAREN block
+    (14) param_list_opt -> . param_list
+    (15) param_list_opt -> . empty
+    (16) param_list -> . param_list COMMA param
+    (17) param_list -> . param
+    (84) empty -> .
+    (18) param -> . type IDENTIFIER
+    (8) type -> . INT_KEYWORD
+    (9) type -> . FLOAT_KEYWORD
+    (10) type -> . BOOL_KEYWORD
+    (11) type -> . CHAR_KEYWORD
+    (12) type -> . STRING_KEYWORD
+
+    RPAREN          reduce using rule 84 (empty -> .)
+    INT_KEYWORD     shift and go to state 8
+    FLOAT_KEYWORD   shift and go to state 9
+    BOOL_KEYWORD    shift and go to state 10
+    CHAR_KEYWORD    shift and go to state 11
+    STRING_KEYWORD  shift and go to state 12
+
+    param_list_opt                 shift and go to state 20
+    param_list                     shift and go to state 21
+    empty                          shift and go to state 22
+    param                          shift and go to state 23
+    type                           shift and go to state 24
+
+state 19
+
+    (7) var_decl -> type IDENTIFIER LBRACKET INTEGER . RBRACKET SEMICOLON
+
+    RBRACKET        shift and go to state 25
+
+
+state 20
+
+    (13) func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt . RPAREN block
+
+    RPAREN          shift and go to state 26
+
+
+state 21
+
+    (14) param_list_opt -> param_list .
+    (16) param_list -> param_list . COMMA param
+
+    RPAREN          reduce using rule 14 (param_list_opt -> param_list .)
+    COMMA           shift and go to state 27
+
+
+state 22
+
+    (15) param_list_opt -> empty .
+
+    RPAREN          reduce using rule 15 (param_list_opt -> empty .)
+
+
+state 23
+
+    (17) param_list -> param .
+
+    COMMA           reduce using rule 17 (param_list -> param .)
+    RPAREN          reduce using rule 17 (param_list -> param .)
+
+
+state 24
+
+    (18) param -> type . IDENTIFIER
+
+    IDENTIFIER      shift and go to state 28
+
+
+state 25
+
+    (7) var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET . SEMICOLON
+
+    SEMICOLON       shift and go to state 29
+
+
+state 26
+
+    (13) func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN . block
+    (19) block -> . LCBRACE statement_list RCBRACE
+
+    LCBRACE         shift and go to state 31
+
+    block                          shift and go to state 30
+
+state 27
+
+    (16) param_list -> param_list COMMA . param
+    (18) param -> . type IDENTIFIER
+    (8) type -> . INT_KEYWORD
+    (9) type -> . FLOAT_KEYWORD
+    (10) type -> . BOOL_KEYWORD
+    (11) type -> . CHAR_KEYWORD
+    (12) type -> . STRING_KEYWORD
+
+    INT_KEYWORD     shift and go to state 8
+    FLOAT_KEYWORD   shift and go to state 9
+    BOOL_KEYWORD    shift and go to state 10
+    CHAR_KEYWORD    shift and go to state 11
+    STRING_KEYWORD  shift and go to state 12
+
+    param                          shift and go to state 32
+    type                           shift and go to state 24
+
+state 28
+
+    (18) param -> type IDENTIFIER .
+
+    COMMA           reduce using rule 18 (param -> type IDENTIFIER .)
+    RPAREN          reduce using rule 18 (param -> type IDENTIFIER .)
+
+
+state 29
+
+    (7) var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .
+
+    FUNC_KEYWORD    reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    INT_KEYWORD     reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    FLOAT_KEYWORD   reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    BOOL_KEYWORD    reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    CHAR_KEYWORD    reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    STRING_KEYWORD  reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    $end            reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    RCBRACE         reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    IF_KEYWORD      reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    WHILE_KEYWORD   reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    FOR_KEYWORD     reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    PRINT_KEYWORD   reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    INPUT_KEYWORD   reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    RETURN_KEYWORD  reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    BREAK_KEYWORD   reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    CONTINUE_KEYWORD reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    LCBRACE         reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+    IDENTIFIER      reduce using rule 7 (var_decl -> type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON .)
+
+
+state 30
+
+    (13) func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .
+
+    FUNC_KEYWORD    reduce using rule 13 (func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .)
+    INT_KEYWORD     reduce using rule 13 (func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .)
+    FLOAT_KEYWORD   reduce using rule 13 (func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .)
+    BOOL_KEYWORD    reduce using rule 13 (func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .)
+    CHAR_KEYWORD    reduce using rule 13 (func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .)
+    STRING_KEYWORD  reduce using rule 13 (func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .)
+    $end            reduce using rule 13 (func_decl -> FUNC_KEYWORD IDENTIFIER LPAREN param_list_opt RPAREN block .)
+
+
+state 31
+
+    (19) block -> LCBRACE . statement_list RCBRACE
+    (20) statement_list -> . statement_list statement
+    (21) statement_list -> . empty
+    (84) empty -> .
+
+    RCBRACE         reduce using rule 84 (empty -> .)
+    IF_KEYWORD      reduce using rule 84 (empty -> .)
+    WHILE_KEYWORD   reduce using rule 84 (empty -> .)
+    FOR_KEYWORD     reduce using rule 84 (empty -> .)
+    PRINT_KEYWORD   reduce using rule 84 (empty -> .)
+    INPUT_KEYWORD   reduce using rule 84 (empty -> .)
+    RETURN_KEYWORD  reduce using rule 84 (empty -> .)
+    BREAK_KEYWORD   reduce using rule 84 (empty -> .)
+    CONTINUE_KEYWORD reduce using rule 84 (empty -> .)
+    LCBRACE         reduce using rule 84 (empty -> .)
+    INT_KEYWORD     reduce using rule 84 (empty -> .)
+    FLOAT_KEYWORD   reduce using rule 84 (empty -> .)
+    BOOL_KEYWORD    reduce using rule 84 (empty -> .)
+    CHAR_KEYWORD    reduce using rule 84 (empty -> .)
+    STRING_KEYWORD  reduce using rule 84 (empty -> .)
+    IDENTIFIER      reduce using rule 84 (empty -> .)
+
+    statement_list                 shift and go to state 33
+    empty                          shift and go to state 34
+
+state 32
+
+    (16) param_list -> param_list COMMA param .
+
+    COMMA           reduce using rule 16 (param_list -> param_list COMMA param .)
+    RPAREN          reduce using rule 16 (param_list -> param_list COMMA param .)
+
+
+state 33
+
+    (19) block -> LCBRACE statement_list . RCBRACE
+    (20) statement_list -> statement_list . statement
+    (22) statement -> . var_decl
+    (23) statement -> . assignment SEMICOLON
+    (24) statement -> . if_stmt
+    (25) statement -> . while_stmt
+    (26) statement -> . for_stmt
+    (27) statement -> . io_stmt SEMICOLON
+    (28) statement -> . return_stmt SEMICOLON
+    (29) statement -> . break_stmt SEMICOLON
+    (30) statement -> . continue_stmt SEMICOLON
+    (31) statement -> . block
+    (6) var_decl -> . type IDENTIFIER SEMICOLON
+    (7) var_decl -> . type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON
+    (32) assignment -> . location ASSIGN_OP expr
+    (35) if_stmt -> . IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt
+    (40) while_stmt -> . WHILE_KEYWORD LPAREN expr RPAREN block
+    (41) for_stmt -> . FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block
+    (42) io_stmt -> . PRINT_KEYWORD LPAREN expr RPAREN
+    (43) io_stmt -> . INPUT_KEYWORD LPAREN IDENTIFIER RPAREN
+    (44) return_stmt -> . RETURN_KEYWORD expr_opt
+    (47) break_stmt -> . BREAK_KEYWORD
+    (48) continue_stmt -> . CONTINUE_KEYWORD
+    (19) block -> . LCBRACE statement_list RCBRACE
+    (8) type -> . INT_KEYWORD
+    (9) type -> . FLOAT_KEYWORD
+    (10) type -> . BOOL_KEYWORD
+    (11) type -> . CHAR_KEYWORD
+    (12) type -> . STRING_KEYWORD
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+
+    RCBRACE         shift and go to state 35
+    IF_KEYWORD      shift and go to state 49
+    WHILE_KEYWORD   shift and go to state 50
+    FOR_KEYWORD     shift and go to state 51
+    PRINT_KEYWORD   shift and go to state 52
+    INPUT_KEYWORD   shift and go to state 53
+    RETURN_KEYWORD  shift and go to state 54
+    BREAK_KEYWORD   shift and go to state 55
+    CONTINUE_KEYWORD shift and go to state 56
+    LCBRACE         shift and go to state 31
+    INT_KEYWORD     shift and go to state 8
+    FLOAT_KEYWORD   shift and go to state 9
+    BOOL_KEYWORD    shift and go to state 10
+    CHAR_KEYWORD    shift and go to state 11
+    STRING_KEYWORD  shift and go to state 12
+    IDENTIFIER      shift and go to state 47
+
+    statement                      shift and go to state 36
+    var_decl                       shift and go to state 37
+    assignment                     shift and go to state 38
+    if_stmt                        shift and go to state 39
+    while_stmt                     shift and go to state 40
+    for_stmt                       shift and go to state 41
+    io_stmt                        shift and go to state 42
+    return_stmt                    shift and go to state 43
+    break_stmt                     shift and go to state 44
+    continue_stmt                  shift and go to state 45
+    block                          shift and go to state 46
+    type                           shift and go to state 6
+    location                       shift and go to state 48
+
+state 34
+
+    (21) statement_list -> empty .
+
+    RCBRACE         reduce using rule 21 (statement_list -> empty .)
+    IF_KEYWORD      reduce using rule 21 (statement_list -> empty .)
+    WHILE_KEYWORD   reduce using rule 21 (statement_list -> empty .)
+    FOR_KEYWORD     reduce using rule 21 (statement_list -> empty .)
+    PRINT_KEYWORD   reduce using rule 21 (statement_list -> empty .)
+    INPUT_KEYWORD   reduce using rule 21 (statement_list -> empty .)
+    RETURN_KEYWORD  reduce using rule 21 (statement_list -> empty .)
+    BREAK_KEYWORD   reduce using rule 21 (statement_list -> empty .)
+    CONTINUE_KEYWORD reduce using rule 21 (statement_list -> empty .)
+    LCBRACE         reduce using rule 21 (statement_list -> empty .)
+    INT_KEYWORD     reduce using rule 21 (statement_list -> empty .)
+    FLOAT_KEYWORD   reduce using rule 21 (statement_list -> empty .)
+    BOOL_KEYWORD    reduce using rule 21 (statement_list -> empty .)
+    CHAR_KEYWORD    reduce using rule 21 (statement_list -> empty .)
+    STRING_KEYWORD  reduce using rule 21 (statement_list -> empty .)
+    IDENTIFIER      reduce using rule 21 (statement_list -> empty .)
+
+
+state 35
+
+    (19) block -> LCBRACE statement_list RCBRACE .
+
+    FUNC_KEYWORD    reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    INT_KEYWORD     reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    FLOAT_KEYWORD   reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    BOOL_KEYWORD    reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    CHAR_KEYWORD    reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    STRING_KEYWORD  reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    $end            reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    RCBRACE         reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    IF_KEYWORD      reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    WHILE_KEYWORD   reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    FOR_KEYWORD     reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    PRINT_KEYWORD   reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    INPUT_KEYWORD   reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    RETURN_KEYWORD  reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    BREAK_KEYWORD   reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    CONTINUE_KEYWORD reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    LCBRACE         reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    IDENTIFIER      reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    ELIF_KEYWORD    reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+    ELSE_KEYWORD    reduce using rule 19 (block -> LCBRACE statement_list RCBRACE .)
+
+
+state 36
+
+    (20) statement_list -> statement_list statement .
+
+    RCBRACE         reduce using rule 20 (statement_list -> statement_list statement .)
+    IF_KEYWORD      reduce using rule 20 (statement_list -> statement_list statement .)
+    WHILE_KEYWORD   reduce using rule 20 (statement_list -> statement_list statement .)
+    FOR_KEYWORD     reduce using rule 20 (statement_list -> statement_list statement .)
+    PRINT_KEYWORD   reduce using rule 20 (statement_list -> statement_list statement .)
+    INPUT_KEYWORD   reduce using rule 20 (statement_list -> statement_list statement .)
+    RETURN_KEYWORD  reduce using rule 20 (statement_list -> statement_list statement .)
+    BREAK_KEYWORD   reduce using rule 20 (statement_list -> statement_list statement .)
+    CONTINUE_KEYWORD reduce using rule 20 (statement_list -> statement_list statement .)
+    LCBRACE         reduce using rule 20 (statement_list -> statement_list statement .)
+    INT_KEYWORD     reduce using rule 20 (statement_list -> statement_list statement .)
+    FLOAT_KEYWORD   reduce using rule 20 (statement_list -> statement_list statement .)
+    BOOL_KEYWORD    reduce using rule 20 (statement_list -> statement_list statement .)
+    CHAR_KEYWORD    reduce using rule 20 (statement_list -> statement_list statement .)
+    STRING_KEYWORD  reduce using rule 20 (statement_list -> statement_list statement .)
+    IDENTIFIER      reduce using rule 20 (statement_list -> statement_list statement .)
+
+
+state 37
+
+    (22) statement -> var_decl .
+
+    RCBRACE         reduce using rule 22 (statement -> var_decl .)
+    IF_KEYWORD      reduce using rule 22 (statement -> var_decl .)
+    WHILE_KEYWORD   reduce using rule 22 (statement -> var_decl .)
+    FOR_KEYWORD     reduce using rule 22 (statement -> var_decl .)
+    PRINT_KEYWORD   reduce using rule 22 (statement -> var_decl .)
+    INPUT_KEYWORD   reduce using rule 22 (statement -> var_decl .)
+    RETURN_KEYWORD  reduce using rule 22 (statement -> var_decl .)
+    BREAK_KEYWORD   reduce using rule 22 (statement -> var_decl .)
+    CONTINUE_KEYWORD reduce using rule 22 (statement -> var_decl .)
+    LCBRACE         reduce using rule 22 (statement -> var_decl .)
+    INT_KEYWORD     reduce using rule 22 (statement -> var_decl .)
+    FLOAT_KEYWORD   reduce using rule 22 (statement -> var_decl .)
+    BOOL_KEYWORD    reduce using rule 22 (statement -> var_decl .)
+    CHAR_KEYWORD    reduce using rule 22 (statement -> var_decl .)
+    STRING_KEYWORD  reduce using rule 22 (statement -> var_decl .)
+    IDENTIFIER      reduce using rule 22 (statement -> var_decl .)
+
+
+state 38
+
+    (23) statement -> assignment . SEMICOLON
+
+    SEMICOLON       shift and go to state 57
+
+
+state 39
+
+    (24) statement -> if_stmt .
+
+    RCBRACE         reduce using rule 24 (statement -> if_stmt .)
+    IF_KEYWORD      reduce using rule 24 (statement -> if_stmt .)
+    WHILE_KEYWORD   reduce using rule 24 (statement -> if_stmt .)
+    FOR_KEYWORD     reduce using rule 24 (statement -> if_stmt .)
+    PRINT_KEYWORD   reduce using rule 24 (statement -> if_stmt .)
+    INPUT_KEYWORD   reduce using rule 24 (statement -> if_stmt .)
+    RETURN_KEYWORD  reduce using rule 24 (statement -> if_stmt .)
+    BREAK_KEYWORD   reduce using rule 24 (statement -> if_stmt .)
+    CONTINUE_KEYWORD reduce using rule 24 (statement -> if_stmt .)
+    LCBRACE         reduce using rule 24 (statement -> if_stmt .)
+    INT_KEYWORD     reduce using rule 24 (statement -> if_stmt .)
+    FLOAT_KEYWORD   reduce using rule 24 (statement -> if_stmt .)
+    BOOL_KEYWORD    reduce using rule 24 (statement -> if_stmt .)
+    CHAR_KEYWORD    reduce using rule 24 (statement -> if_stmt .)
+    STRING_KEYWORD  reduce using rule 24 (statement -> if_stmt .)
+    IDENTIFIER      reduce using rule 24 (statement -> if_stmt .)
+
+
+state 40
+
+    (25) statement -> while_stmt .
+
+    RCBRACE         reduce using rule 25 (statement -> while_stmt .)
+    IF_KEYWORD      reduce using rule 25 (statement -> while_stmt .)
+    WHILE_KEYWORD   reduce using rule 25 (statement -> while_stmt .)
+    FOR_KEYWORD     reduce using rule 25 (statement -> while_stmt .)
+    PRINT_KEYWORD   reduce using rule 25 (statement -> while_stmt .)
+    INPUT_KEYWORD   reduce using rule 25 (statement -> while_stmt .)
+    RETURN_KEYWORD  reduce using rule 25 (statement -> while_stmt .)
+    BREAK_KEYWORD   reduce using rule 25 (statement -> while_stmt .)
+    CONTINUE_KEYWORD reduce using rule 25 (statement -> while_stmt .)
+    LCBRACE         reduce using rule 25 (statement -> while_stmt .)
+    INT_KEYWORD     reduce using rule 25 (statement -> while_stmt .)
+    FLOAT_KEYWORD   reduce using rule 25 (statement -> while_stmt .)
+    BOOL_KEYWORD    reduce using rule 25 (statement -> while_stmt .)
+    CHAR_KEYWORD    reduce using rule 25 (statement -> while_stmt .)
+    STRING_KEYWORD  reduce using rule 25 (statement -> while_stmt .)
+    IDENTIFIER      reduce using rule 25 (statement -> while_stmt .)
+
+
+state 41
+
+    (26) statement -> for_stmt .
+
+    RCBRACE         reduce using rule 26 (statement -> for_stmt .)
+    IF_KEYWORD      reduce using rule 26 (statement -> for_stmt .)
+    WHILE_KEYWORD   reduce using rule 26 (statement -> for_stmt .)
+    FOR_KEYWORD     reduce using rule 26 (statement -> for_stmt .)
+    PRINT_KEYWORD   reduce using rule 26 (statement -> for_stmt .)
+    INPUT_KEYWORD   reduce using rule 26 (statement -> for_stmt .)
+    RETURN_KEYWORD  reduce using rule 26 (statement -> for_stmt .)
+    BREAK_KEYWORD   reduce using rule 26 (statement -> for_stmt .)
+    CONTINUE_KEYWORD reduce using rule 26 (statement -> for_stmt .)
+    LCBRACE         reduce using rule 26 (statement -> for_stmt .)
+    INT_KEYWORD     reduce using rule 26 (statement -> for_stmt .)
+    FLOAT_KEYWORD   reduce using rule 26 (statement -> for_stmt .)
+    BOOL_KEYWORD    reduce using rule 26 (statement -> for_stmt .)
+    CHAR_KEYWORD    reduce using rule 26 (statement -> for_stmt .)
+    STRING_KEYWORD  reduce using rule 26 (statement -> for_stmt .)
+    IDENTIFIER      reduce using rule 26 (statement -> for_stmt .)
+
+
+state 42
+
+    (27) statement -> io_stmt . SEMICOLON
+
+    SEMICOLON       shift and go to state 58
+
+
+state 43
+
+    (28) statement -> return_stmt . SEMICOLON
+
+    SEMICOLON       shift and go to state 59
+
+
+state 44
+
+    (29) statement -> break_stmt . SEMICOLON
+
+    SEMICOLON       shift and go to state 60
+
+
+state 45
+
+    (30) statement -> continue_stmt . SEMICOLON
+
+    SEMICOLON       shift and go to state 61
+
+
+state 46
+
+    (31) statement -> block .
+
+    RCBRACE         reduce using rule 31 (statement -> block .)
+    IF_KEYWORD      reduce using rule 31 (statement -> block .)
+    WHILE_KEYWORD   reduce using rule 31 (statement -> block .)
+    FOR_KEYWORD     reduce using rule 31 (statement -> block .)
+    PRINT_KEYWORD   reduce using rule 31 (statement -> block .)
+    INPUT_KEYWORD   reduce using rule 31 (statement -> block .)
+    RETURN_KEYWORD  reduce using rule 31 (statement -> block .)
+    BREAK_KEYWORD   reduce using rule 31 (statement -> block .)
+    CONTINUE_KEYWORD reduce using rule 31 (statement -> block .)
+    LCBRACE         reduce using rule 31 (statement -> block .)
+    INT_KEYWORD     reduce using rule 31 (statement -> block .)
+    FLOAT_KEYWORD   reduce using rule 31 (statement -> block .)
+    BOOL_KEYWORD    reduce using rule 31 (statement -> block .)
+    CHAR_KEYWORD    reduce using rule 31 (statement -> block .)
+    STRING_KEYWORD  reduce using rule 31 (statement -> block .)
+    IDENTIFIER      reduce using rule 31 (statement -> block .)
+
+
+state 47
+
+    (33) location -> IDENTIFIER .
+    (34) location -> IDENTIFIER . LBRACKET expr RBRACKET
+
+    ASSIGN_OP       reduce using rule 33 (location -> IDENTIFIER .)
+    LBRACKET        shift and go to state 62
+
+
+state 48
+
+    (32) assignment -> location . ASSIGN_OP expr
+
+    ASSIGN_OP       shift and go to state 63
+
+
+state 49
+
+    (35) if_stmt -> IF_KEYWORD . LPAREN expr RPAREN block elif_part else_part_opt
+
+    LPAREN          shift and go to state 64
+
+
+state 50
+
+    (40) while_stmt -> WHILE_KEYWORD . LPAREN expr RPAREN block
+
+    LPAREN          shift and go to state 65
+
+
+state 51
+
+    (41) for_stmt -> FOR_KEYWORD . LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block
+
+    LPAREN          shift and go to state 66
+
+
+state 52
+
+    (42) io_stmt -> PRINT_KEYWORD . LPAREN expr RPAREN
+
+    LPAREN          shift and go to state 67
+
+
+state 53
+
+    (43) io_stmt -> INPUT_KEYWORD . LPAREN IDENTIFIER RPAREN
+
+    LPAREN          shift and go to state 68
+
+
+state 54
+
+    (44) return_stmt -> RETURN_KEYWORD . expr_opt
+    (45) expr_opt -> . expr
+    (46) expr_opt -> . empty
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (84) empty -> .
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    SEMICOLON       reduce using rule 84 (empty -> .)
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr_opt                       shift and go to state 69
+    expr                           shift and go to state 70
+    empty                          shift and go to state 71
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 55
+
+    (47) break_stmt -> BREAK_KEYWORD .
+
+    SEMICOLON       reduce using rule 47 (break_stmt -> BREAK_KEYWORD .)
+
+
+state 56
+
+    (48) continue_stmt -> CONTINUE_KEYWORD .
+
+    SEMICOLON       reduce using rule 48 (continue_stmt -> CONTINUE_KEYWORD .)
+
+
+state 57
+
+    (23) statement -> assignment SEMICOLON .
+
+    RCBRACE         reduce using rule 23 (statement -> assignment SEMICOLON .)
+    IF_KEYWORD      reduce using rule 23 (statement -> assignment SEMICOLON .)
+    WHILE_KEYWORD   reduce using rule 23 (statement -> assignment SEMICOLON .)
+    FOR_KEYWORD     reduce using rule 23 (statement -> assignment SEMICOLON .)
+    PRINT_KEYWORD   reduce using rule 23 (statement -> assignment SEMICOLON .)
+    INPUT_KEYWORD   reduce using rule 23 (statement -> assignment SEMICOLON .)
+    RETURN_KEYWORD  reduce using rule 23 (statement -> assignment SEMICOLON .)
+    BREAK_KEYWORD   reduce using rule 23 (statement -> assignment SEMICOLON .)
+    CONTINUE_KEYWORD reduce using rule 23 (statement -> assignment SEMICOLON .)
+    LCBRACE         reduce using rule 23 (statement -> assignment SEMICOLON .)
+    INT_KEYWORD     reduce using rule 23 (statement -> assignment SEMICOLON .)
+    FLOAT_KEYWORD   reduce using rule 23 (statement -> assignment SEMICOLON .)
+    BOOL_KEYWORD    reduce using rule 23 (statement -> assignment SEMICOLON .)
+    CHAR_KEYWORD    reduce using rule 23 (statement -> assignment SEMICOLON .)
+    STRING_KEYWORD  reduce using rule 23 (statement -> assignment SEMICOLON .)
+    IDENTIFIER      reduce using rule 23 (statement -> assignment SEMICOLON .)
+
+
+state 58
+
+    (27) statement -> io_stmt SEMICOLON .
+
+    RCBRACE         reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    IF_KEYWORD      reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    WHILE_KEYWORD   reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    FOR_KEYWORD     reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    PRINT_KEYWORD   reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    INPUT_KEYWORD   reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    RETURN_KEYWORD  reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    BREAK_KEYWORD   reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    CONTINUE_KEYWORD reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    LCBRACE         reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    INT_KEYWORD     reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    FLOAT_KEYWORD   reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    BOOL_KEYWORD    reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    CHAR_KEYWORD    reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    STRING_KEYWORD  reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+    IDENTIFIER      reduce using rule 27 (statement -> io_stmt SEMICOLON .)
+
+
+state 59
+
+    (28) statement -> return_stmt SEMICOLON .
+
+    RCBRACE         reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    IF_KEYWORD      reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    WHILE_KEYWORD   reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    FOR_KEYWORD     reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    PRINT_KEYWORD   reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    INPUT_KEYWORD   reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    RETURN_KEYWORD  reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    BREAK_KEYWORD   reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    CONTINUE_KEYWORD reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    LCBRACE         reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    INT_KEYWORD     reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    FLOAT_KEYWORD   reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    BOOL_KEYWORD    reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    CHAR_KEYWORD    reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    STRING_KEYWORD  reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+    IDENTIFIER      reduce using rule 28 (statement -> return_stmt SEMICOLON .)
+
+
+state 60
+
+    (29) statement -> break_stmt SEMICOLON .
+
+    RCBRACE         reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    IF_KEYWORD      reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    WHILE_KEYWORD   reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    FOR_KEYWORD     reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    PRINT_KEYWORD   reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    INPUT_KEYWORD   reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    RETURN_KEYWORD  reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    BREAK_KEYWORD   reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    CONTINUE_KEYWORD reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    LCBRACE         reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    INT_KEYWORD     reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    FLOAT_KEYWORD   reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    BOOL_KEYWORD    reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    CHAR_KEYWORD    reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    STRING_KEYWORD  reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+    IDENTIFIER      reduce using rule 29 (statement -> break_stmt SEMICOLON .)
+
+
+state 61
+
+    (30) statement -> continue_stmt SEMICOLON .
+
+    RCBRACE         reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    IF_KEYWORD      reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    WHILE_KEYWORD   reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    FOR_KEYWORD     reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    PRINT_KEYWORD   reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    INPUT_KEYWORD   reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    RETURN_KEYWORD  reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    BREAK_KEYWORD   reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    CONTINUE_KEYWORD reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    LCBRACE         reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    INT_KEYWORD     reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    FLOAT_KEYWORD   reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    BOOL_KEYWORD    reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    CHAR_KEYWORD    reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    STRING_KEYWORD  reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+    IDENTIFIER      reduce using rule 30 (statement -> continue_stmt SEMICOLON .)
+
+
+state 62
+
+    (34) location -> IDENTIFIER LBRACKET . expr RBRACKET
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 85
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 63
+
+    (32) assignment -> location ASSIGN_OP . expr
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    location                       shift and go to state 75
+    expr                           shift and go to state 86
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    func_call                      shift and go to state 76
+
+state 64
+
+    (35) if_stmt -> IF_KEYWORD LPAREN . expr RPAREN block elif_part else_part_opt
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 87
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 65
+
+    (40) while_stmt -> WHILE_KEYWORD LPAREN . expr RPAREN block
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 88
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 66
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN . assignment SEMICOLON expr SEMICOLON assignment RPAREN block
+    (32) assignment -> . location ASSIGN_OP expr
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+
+    IDENTIFIER      shift and go to state 47
+
+    assignment                     shift and go to state 89
+    location                       shift and go to state 48
+
+state 67
+
+    (42) io_stmt -> PRINT_KEYWORD LPAREN . expr RPAREN
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 90
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 68
+
+    (43) io_stmt -> INPUT_KEYWORD LPAREN . IDENTIFIER RPAREN
+
+    IDENTIFIER      shift and go to state 91
+
+
+state 69
+
+    (44) return_stmt -> RETURN_KEYWORD expr_opt .
+
+    SEMICOLON       reduce using rule 44 (return_stmt -> RETURN_KEYWORD expr_opt .)
+
+
+state 70
+
+    (45) expr_opt -> expr .
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    SEMICOLON       reduce using rule 45 (expr_opt -> expr .)
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 71
+
+    (46) expr_opt -> empty .
+
+    SEMICOLON       reduce using rule 46 (expr_opt -> empty .)
+
+
+state 72
+
+    (50) expr -> LPAREN . expr RPAREN
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 110
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 73
+
+    (51) expr -> unary_op . expr
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    unary_op                       shift and go to state 73
+    expr                           shift and go to state 111
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 74
+
+    (52) expr -> literal .
+
+    PLUS_OP         reduce using rule 52 (expr -> literal .)
+    MINUS_OP        reduce using rule 52 (expr -> literal .)
+    MUL_OP          reduce using rule 52 (expr -> literal .)
+    DIVIDE_OP       reduce using rule 52 (expr -> literal .)
+    MOD_OP          reduce using rule 52 (expr -> literal .)
+    LESS_OP         reduce using rule 52 (expr -> literal .)
+    LESSEQ_OP       reduce using rule 52 (expr -> literal .)
+    GREATER_OP      reduce using rule 52 (expr -> literal .)
+    GREATEQ_OP      reduce using rule 52 (expr -> literal .)
+    EQUAL_OP        reduce using rule 52 (expr -> literal .)
+    NOT_EQUAL_OP    reduce using rule 52 (expr -> literal .)
+    LOGIC_AND_OP    reduce using rule 52 (expr -> literal .)
+    LOGIC_OR_OP     reduce using rule 52 (expr -> literal .)
+    SEMICOLON       reduce using rule 52 (expr -> literal .)
+    RBRACKET        reduce using rule 52 (expr -> literal .)
+    RPAREN          reduce using rule 52 (expr -> literal .)
+    COMMA           reduce using rule 52 (expr -> literal .)
+
+
+state 75
+
+    (53) expr -> location .
+
+    PLUS_OP         reduce using rule 53 (expr -> location .)
+    MINUS_OP        reduce using rule 53 (expr -> location .)
+    MUL_OP          reduce using rule 53 (expr -> location .)
+    DIVIDE_OP       reduce using rule 53 (expr -> location .)
+    MOD_OP          reduce using rule 53 (expr -> location .)
+    LESS_OP         reduce using rule 53 (expr -> location .)
+    LESSEQ_OP       reduce using rule 53 (expr -> location .)
+    GREATER_OP      reduce using rule 53 (expr -> location .)
+    GREATEQ_OP      reduce using rule 53 (expr -> location .)
+    EQUAL_OP        reduce using rule 53 (expr -> location .)
+    NOT_EQUAL_OP    reduce using rule 53 (expr -> location .)
+    LOGIC_AND_OP    reduce using rule 53 (expr -> location .)
+    LOGIC_OR_OP     reduce using rule 53 (expr -> location .)
+    SEMICOLON       reduce using rule 53 (expr -> location .)
+    RBRACKET        reduce using rule 53 (expr -> location .)
+    RPAREN          reduce using rule 53 (expr -> location .)
+    COMMA           reduce using rule 53 (expr -> location .)
+
+
+state 76
+
+    (54) expr -> func_call .
+
+    PLUS_OP         reduce using rule 54 (expr -> func_call .)
+    MINUS_OP        reduce using rule 54 (expr -> func_call .)
+    MUL_OP          reduce using rule 54 (expr -> func_call .)
+    DIVIDE_OP       reduce using rule 54 (expr -> func_call .)
+    MOD_OP          reduce using rule 54 (expr -> func_call .)
+    LESS_OP         reduce using rule 54 (expr -> func_call .)
+    LESSEQ_OP       reduce using rule 54 (expr -> func_call .)
+    GREATER_OP      reduce using rule 54 (expr -> func_call .)
+    GREATEQ_OP      reduce using rule 54 (expr -> func_call .)
+    EQUAL_OP        reduce using rule 54 (expr -> func_call .)
+    NOT_EQUAL_OP    reduce using rule 54 (expr -> func_call .)
+    LOGIC_AND_OP    reduce using rule 54 (expr -> func_call .)
+    LOGIC_OR_OP     reduce using rule 54 (expr -> func_call .)
+    SEMICOLON       reduce using rule 54 (expr -> func_call .)
+    RBRACKET        reduce using rule 54 (expr -> func_call .)
+    RPAREN          reduce using rule 54 (expr -> func_call .)
+    COMMA           reduce using rule 54 (expr -> func_call .)
+
+
+state 77
+
+    (77) unary_op -> MINUS_OP .
+
+    LPAREN          reduce using rule 77 (unary_op -> MINUS_OP .)
+    MINUS_OP        reduce using rule 77 (unary_op -> MINUS_OP .)
+    NOT_SYMBOL      reduce using rule 77 (unary_op -> MINUS_OP .)
+    INTEGER         reduce using rule 77 (unary_op -> MINUS_OP .)
+    FLOAT_LITERAL   reduce using rule 77 (unary_op -> MINUS_OP .)
+    BOOLEAN_LITERAL reduce using rule 77 (unary_op -> MINUS_OP .)
+    CHAR_LITERAL    reduce using rule 77 (unary_op -> MINUS_OP .)
+    STRING_LITERAL  reduce using rule 77 (unary_op -> MINUS_OP .)
+    IDENTIFIER      reduce using rule 77 (unary_op -> MINUS_OP .)
+
+
+state 78
+
+    (78) unary_op -> NOT_SYMBOL .
+
+    LPAREN          reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    MINUS_OP        reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    NOT_SYMBOL      reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    INTEGER         reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    FLOAT_LITERAL   reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    BOOLEAN_LITERAL reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    CHAR_LITERAL    reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    STRING_LITERAL  reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+    IDENTIFIER      reduce using rule 78 (unary_op -> NOT_SYMBOL .)
+
+
+state 79
+
+    (79) literal -> INTEGER .
+
+    PLUS_OP         reduce using rule 79 (literal -> INTEGER .)
+    MINUS_OP        reduce using rule 79 (literal -> INTEGER .)
+    MUL_OP          reduce using rule 79 (literal -> INTEGER .)
+    DIVIDE_OP       reduce using rule 79 (literal -> INTEGER .)
+    MOD_OP          reduce using rule 79 (literal -> INTEGER .)
+    LESS_OP         reduce using rule 79 (literal -> INTEGER .)
+    LESSEQ_OP       reduce using rule 79 (literal -> INTEGER .)
+    GREATER_OP      reduce using rule 79 (literal -> INTEGER .)
+    GREATEQ_OP      reduce using rule 79 (literal -> INTEGER .)
+    EQUAL_OP        reduce using rule 79 (literal -> INTEGER .)
+    NOT_EQUAL_OP    reduce using rule 79 (literal -> INTEGER .)
+    LOGIC_AND_OP    reduce using rule 79 (literal -> INTEGER .)
+    LOGIC_OR_OP     reduce using rule 79 (literal -> INTEGER .)
+    SEMICOLON       reduce using rule 79 (literal -> INTEGER .)
+    RBRACKET        reduce using rule 79 (literal -> INTEGER .)
+    RPAREN          reduce using rule 79 (literal -> INTEGER .)
+    COMMA           reduce using rule 79 (literal -> INTEGER .)
+
+
+state 80
+
+    (80) literal -> FLOAT_LITERAL .
+
+    PLUS_OP         reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    MINUS_OP        reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    MUL_OP          reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    DIVIDE_OP       reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    MOD_OP          reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    LESS_OP         reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    LESSEQ_OP       reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    GREATER_OP      reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    GREATEQ_OP      reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    EQUAL_OP        reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    NOT_EQUAL_OP    reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    LOGIC_AND_OP    reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    LOGIC_OR_OP     reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    SEMICOLON       reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    RBRACKET        reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    RPAREN          reduce using rule 80 (literal -> FLOAT_LITERAL .)
+    COMMA           reduce using rule 80 (literal -> FLOAT_LITERAL .)
+
+
+state 81
+
+    (81) literal -> BOOLEAN_LITERAL .
+
+    PLUS_OP         reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    MINUS_OP        reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    MUL_OP          reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    DIVIDE_OP       reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    MOD_OP          reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    LESS_OP         reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    LESSEQ_OP       reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    GREATER_OP      reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    GREATEQ_OP      reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    EQUAL_OP        reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    NOT_EQUAL_OP    reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    LOGIC_AND_OP    reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    LOGIC_OR_OP     reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    SEMICOLON       reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    RBRACKET        reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    RPAREN          reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+    COMMA           reduce using rule 81 (literal -> BOOLEAN_LITERAL .)
+
+
+state 82
+
+    (82) literal -> CHAR_LITERAL .
+
+    PLUS_OP         reduce using rule 82 (literal -> CHAR_LITERAL .)
+    MINUS_OP        reduce using rule 82 (literal -> CHAR_LITERAL .)
+    MUL_OP          reduce using rule 82 (literal -> CHAR_LITERAL .)
+    DIVIDE_OP       reduce using rule 82 (literal -> CHAR_LITERAL .)
+    MOD_OP          reduce using rule 82 (literal -> CHAR_LITERAL .)
+    LESS_OP         reduce using rule 82 (literal -> CHAR_LITERAL .)
+    LESSEQ_OP       reduce using rule 82 (literal -> CHAR_LITERAL .)
+    GREATER_OP      reduce using rule 82 (literal -> CHAR_LITERAL .)
+    GREATEQ_OP      reduce using rule 82 (literal -> CHAR_LITERAL .)
+    EQUAL_OP        reduce using rule 82 (literal -> CHAR_LITERAL .)
+    NOT_EQUAL_OP    reduce using rule 82 (literal -> CHAR_LITERAL .)
+    LOGIC_AND_OP    reduce using rule 82 (literal -> CHAR_LITERAL .)
+    LOGIC_OR_OP     reduce using rule 82 (literal -> CHAR_LITERAL .)
+    SEMICOLON       reduce using rule 82 (literal -> CHAR_LITERAL .)
+    RBRACKET        reduce using rule 82 (literal -> CHAR_LITERAL .)
+    RPAREN          reduce using rule 82 (literal -> CHAR_LITERAL .)
+    COMMA           reduce using rule 82 (literal -> CHAR_LITERAL .)
+
+
+state 83
+
+    (83) literal -> STRING_LITERAL .
+
+    PLUS_OP         reduce using rule 83 (literal -> STRING_LITERAL .)
+    MINUS_OP        reduce using rule 83 (literal -> STRING_LITERAL .)
+    MUL_OP          reduce using rule 83 (literal -> STRING_LITERAL .)
+    DIVIDE_OP       reduce using rule 83 (literal -> STRING_LITERAL .)
+    MOD_OP          reduce using rule 83 (literal -> STRING_LITERAL .)
+    LESS_OP         reduce using rule 83 (literal -> STRING_LITERAL .)
+    LESSEQ_OP       reduce using rule 83 (literal -> STRING_LITERAL .)
+    GREATER_OP      reduce using rule 83 (literal -> STRING_LITERAL .)
+    GREATEQ_OP      reduce using rule 83 (literal -> STRING_LITERAL .)
+    EQUAL_OP        reduce using rule 83 (literal -> STRING_LITERAL .)
+    NOT_EQUAL_OP    reduce using rule 83 (literal -> STRING_LITERAL .)
+    LOGIC_AND_OP    reduce using rule 83 (literal -> STRING_LITERAL .)
+    LOGIC_OR_OP     reduce using rule 83 (literal -> STRING_LITERAL .)
+    SEMICOLON       reduce using rule 83 (literal -> STRING_LITERAL .)
+    RBRACKET        reduce using rule 83 (literal -> STRING_LITERAL .)
+    RPAREN          reduce using rule 83 (literal -> STRING_LITERAL .)
+    COMMA           reduce using rule 83 (literal -> STRING_LITERAL .)
+
+
+state 84
+
+    (33) location -> IDENTIFIER .
+    (34) location -> IDENTIFIER . LBRACKET expr RBRACKET
+    (55) func_call -> IDENTIFIER . LPAREN arg_list_opt RPAREN
+
+    PLUS_OP         reduce using rule 33 (location -> IDENTIFIER .)
+    MINUS_OP        reduce using rule 33 (location -> IDENTIFIER .)
+    MUL_OP          reduce using rule 33 (location -> IDENTIFIER .)
+    DIVIDE_OP       reduce using rule 33 (location -> IDENTIFIER .)
+    MOD_OP          reduce using rule 33 (location -> IDENTIFIER .)
+    LESS_OP         reduce using rule 33 (location -> IDENTIFIER .)
+    LESSEQ_OP       reduce using rule 33 (location -> IDENTIFIER .)
+    GREATER_OP      reduce using rule 33 (location -> IDENTIFIER .)
+    GREATEQ_OP      reduce using rule 33 (location -> IDENTIFIER .)
+    EQUAL_OP        reduce using rule 33 (location -> IDENTIFIER .)
+    NOT_EQUAL_OP    reduce using rule 33 (location -> IDENTIFIER .)
+    LOGIC_AND_OP    reduce using rule 33 (location -> IDENTIFIER .)
+    LOGIC_OR_OP     reduce using rule 33 (location -> IDENTIFIER .)
+    SEMICOLON       reduce using rule 33 (location -> IDENTIFIER .)
+    RBRACKET        reduce using rule 33 (location -> IDENTIFIER .)
+    RPAREN          reduce using rule 33 (location -> IDENTIFIER .)
+    COMMA           reduce using rule 33 (location -> IDENTIFIER .)
+    LBRACKET        shift and go to state 62
+    LPAREN          shift and go to state 112
+
+
+state 85
+
+    (34) location -> IDENTIFIER LBRACKET expr . RBRACKET
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    RBRACKET        shift and go to state 113
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 86
+
+    (32) assignment -> location ASSIGN_OP expr .
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    SEMICOLON       reduce using rule 32 (assignment -> location ASSIGN_OP expr .)
+    RPAREN          reduce using rule 32 (assignment -> location ASSIGN_OP expr .)
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 87
+
+    (35) if_stmt -> IF_KEYWORD LPAREN expr . RPAREN block elif_part else_part_opt
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    RPAREN          shift and go to state 114
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 88
+
+    (40) while_stmt -> WHILE_KEYWORD LPAREN expr . RPAREN block
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    RPAREN          shift and go to state 115
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 89
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN assignment . SEMICOLON expr SEMICOLON assignment RPAREN block
+
+    SEMICOLON       shift and go to state 116
+
+
+state 90
+
+    (42) io_stmt -> PRINT_KEYWORD LPAREN expr . RPAREN
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    RPAREN          shift and go to state 117
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 91
+
+    (43) io_stmt -> INPUT_KEYWORD LPAREN IDENTIFIER . RPAREN
+
+    RPAREN          shift and go to state 118
+
+
+state 92
+
+    (49) expr -> expr bin_op . expr
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 119
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 93
+
+    (60) bin_op -> arith_op .
+
+    LPAREN          reduce using rule 60 (bin_op -> arith_op .)
+    MINUS_OP        reduce using rule 60 (bin_op -> arith_op .)
+    NOT_SYMBOL      reduce using rule 60 (bin_op -> arith_op .)
+    INTEGER         reduce using rule 60 (bin_op -> arith_op .)
+    FLOAT_LITERAL   reduce using rule 60 (bin_op -> arith_op .)
+    BOOLEAN_LITERAL reduce using rule 60 (bin_op -> arith_op .)
+    CHAR_LITERAL    reduce using rule 60 (bin_op -> arith_op .)
+    STRING_LITERAL  reduce using rule 60 (bin_op -> arith_op .)
+    IDENTIFIER      reduce using rule 60 (bin_op -> arith_op .)
+
+
+state 94
+
+    (61) bin_op -> rel_op .
+
+    LPAREN          reduce using rule 61 (bin_op -> rel_op .)
+    MINUS_OP        reduce using rule 61 (bin_op -> rel_op .)
+    NOT_SYMBOL      reduce using rule 61 (bin_op -> rel_op .)
+    INTEGER         reduce using rule 61 (bin_op -> rel_op .)
+    FLOAT_LITERAL   reduce using rule 61 (bin_op -> rel_op .)
+    BOOLEAN_LITERAL reduce using rule 61 (bin_op -> rel_op .)
+    CHAR_LITERAL    reduce using rule 61 (bin_op -> rel_op .)
+    STRING_LITERAL  reduce using rule 61 (bin_op -> rel_op .)
+    IDENTIFIER      reduce using rule 61 (bin_op -> rel_op .)
+
+
+state 95
+
+    (62) bin_op -> eq_op .
+
+    LPAREN          reduce using rule 62 (bin_op -> eq_op .)
+    MINUS_OP        reduce using rule 62 (bin_op -> eq_op .)
+    NOT_SYMBOL      reduce using rule 62 (bin_op -> eq_op .)
+    INTEGER         reduce using rule 62 (bin_op -> eq_op .)
+    FLOAT_LITERAL   reduce using rule 62 (bin_op -> eq_op .)
+    BOOLEAN_LITERAL reduce using rule 62 (bin_op -> eq_op .)
+    CHAR_LITERAL    reduce using rule 62 (bin_op -> eq_op .)
+    STRING_LITERAL  reduce using rule 62 (bin_op -> eq_op .)
+    IDENTIFIER      reduce using rule 62 (bin_op -> eq_op .)
+
+
+state 96
+
+    (63) bin_op -> cond_op .
+
+    LPAREN          reduce using rule 63 (bin_op -> cond_op .)
+    MINUS_OP        reduce using rule 63 (bin_op -> cond_op .)
+    NOT_SYMBOL      reduce using rule 63 (bin_op -> cond_op .)
+    INTEGER         reduce using rule 63 (bin_op -> cond_op .)
+    FLOAT_LITERAL   reduce using rule 63 (bin_op -> cond_op .)
+    BOOLEAN_LITERAL reduce using rule 63 (bin_op -> cond_op .)
+    CHAR_LITERAL    reduce using rule 63 (bin_op -> cond_op .)
+    STRING_LITERAL  reduce using rule 63 (bin_op -> cond_op .)
+    IDENTIFIER      reduce using rule 63 (bin_op -> cond_op .)
+
+
+state 97
+
+    (64) arith_op -> PLUS_OP .
+
+    LPAREN          reduce using rule 64 (arith_op -> PLUS_OP .)
+    MINUS_OP        reduce using rule 64 (arith_op -> PLUS_OP .)
+    NOT_SYMBOL      reduce using rule 64 (arith_op -> PLUS_OP .)
+    INTEGER         reduce using rule 64 (arith_op -> PLUS_OP .)
+    FLOAT_LITERAL   reduce using rule 64 (arith_op -> PLUS_OP .)
+    BOOLEAN_LITERAL reduce using rule 64 (arith_op -> PLUS_OP .)
+    CHAR_LITERAL    reduce using rule 64 (arith_op -> PLUS_OP .)
+    STRING_LITERAL  reduce using rule 64 (arith_op -> PLUS_OP .)
+    IDENTIFIER      reduce using rule 64 (arith_op -> PLUS_OP .)
+
+
+state 98
+
+    (65) arith_op -> MINUS_OP .
+
+    LPAREN          reduce using rule 65 (arith_op -> MINUS_OP .)
+    MINUS_OP        reduce using rule 65 (arith_op -> MINUS_OP .)
+    NOT_SYMBOL      reduce using rule 65 (arith_op -> MINUS_OP .)
+    INTEGER         reduce using rule 65 (arith_op -> MINUS_OP .)
+    FLOAT_LITERAL   reduce using rule 65 (arith_op -> MINUS_OP .)
+    BOOLEAN_LITERAL reduce using rule 65 (arith_op -> MINUS_OP .)
+    CHAR_LITERAL    reduce using rule 65 (arith_op -> MINUS_OP .)
+    STRING_LITERAL  reduce using rule 65 (arith_op -> MINUS_OP .)
+    IDENTIFIER      reduce using rule 65 (arith_op -> MINUS_OP .)
+
+
+state 99
+
+    (66) arith_op -> MUL_OP .
+
+    LPAREN          reduce using rule 66 (arith_op -> MUL_OP .)
+    MINUS_OP        reduce using rule 66 (arith_op -> MUL_OP .)
+    NOT_SYMBOL      reduce using rule 66 (arith_op -> MUL_OP .)
+    INTEGER         reduce using rule 66 (arith_op -> MUL_OP .)
+    FLOAT_LITERAL   reduce using rule 66 (arith_op -> MUL_OP .)
+    BOOLEAN_LITERAL reduce using rule 66 (arith_op -> MUL_OP .)
+    CHAR_LITERAL    reduce using rule 66 (arith_op -> MUL_OP .)
+    STRING_LITERAL  reduce using rule 66 (arith_op -> MUL_OP .)
+    IDENTIFIER      reduce using rule 66 (arith_op -> MUL_OP .)
+
+
+state 100
+
+    (67) arith_op -> DIVIDE_OP .
+
+    LPAREN          reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    MINUS_OP        reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    NOT_SYMBOL      reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    INTEGER         reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    FLOAT_LITERAL   reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    BOOLEAN_LITERAL reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    CHAR_LITERAL    reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    STRING_LITERAL  reduce using rule 67 (arith_op -> DIVIDE_OP .)
+    IDENTIFIER      reduce using rule 67 (arith_op -> DIVIDE_OP .)
+
+
+state 101
+
+    (68) arith_op -> MOD_OP .
+
+    LPAREN          reduce using rule 68 (arith_op -> MOD_OP .)
+    MINUS_OP        reduce using rule 68 (arith_op -> MOD_OP .)
+    NOT_SYMBOL      reduce using rule 68 (arith_op -> MOD_OP .)
+    INTEGER         reduce using rule 68 (arith_op -> MOD_OP .)
+    FLOAT_LITERAL   reduce using rule 68 (arith_op -> MOD_OP .)
+    BOOLEAN_LITERAL reduce using rule 68 (arith_op -> MOD_OP .)
+    CHAR_LITERAL    reduce using rule 68 (arith_op -> MOD_OP .)
+    STRING_LITERAL  reduce using rule 68 (arith_op -> MOD_OP .)
+    IDENTIFIER      reduce using rule 68 (arith_op -> MOD_OP .)
+
+
+state 102
+
+    (69) rel_op -> LESS_OP .
+
+    LPAREN          reduce using rule 69 (rel_op -> LESS_OP .)
+    MINUS_OP        reduce using rule 69 (rel_op -> LESS_OP .)
+    NOT_SYMBOL      reduce using rule 69 (rel_op -> LESS_OP .)
+    INTEGER         reduce using rule 69 (rel_op -> LESS_OP .)
+    FLOAT_LITERAL   reduce using rule 69 (rel_op -> LESS_OP .)
+    BOOLEAN_LITERAL reduce using rule 69 (rel_op -> LESS_OP .)
+    CHAR_LITERAL    reduce using rule 69 (rel_op -> LESS_OP .)
+    STRING_LITERAL  reduce using rule 69 (rel_op -> LESS_OP .)
+    IDENTIFIER      reduce using rule 69 (rel_op -> LESS_OP .)
+
+
+state 103
+
+    (70) rel_op -> LESSEQ_OP .
+
+    LPAREN          reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    MINUS_OP        reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    NOT_SYMBOL      reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    INTEGER         reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    FLOAT_LITERAL   reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    BOOLEAN_LITERAL reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    CHAR_LITERAL    reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    STRING_LITERAL  reduce using rule 70 (rel_op -> LESSEQ_OP .)
+    IDENTIFIER      reduce using rule 70 (rel_op -> LESSEQ_OP .)
+
+
+state 104
+
+    (71) rel_op -> GREATER_OP .
+
+    LPAREN          reduce using rule 71 (rel_op -> GREATER_OP .)
+    MINUS_OP        reduce using rule 71 (rel_op -> GREATER_OP .)
+    NOT_SYMBOL      reduce using rule 71 (rel_op -> GREATER_OP .)
+    INTEGER         reduce using rule 71 (rel_op -> GREATER_OP .)
+    FLOAT_LITERAL   reduce using rule 71 (rel_op -> GREATER_OP .)
+    BOOLEAN_LITERAL reduce using rule 71 (rel_op -> GREATER_OP .)
+    CHAR_LITERAL    reduce using rule 71 (rel_op -> GREATER_OP .)
+    STRING_LITERAL  reduce using rule 71 (rel_op -> GREATER_OP .)
+    IDENTIFIER      reduce using rule 71 (rel_op -> GREATER_OP .)
+
+
+state 105
+
+    (72) rel_op -> GREATEQ_OP .
+
+    LPAREN          reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    MINUS_OP        reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    NOT_SYMBOL      reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    INTEGER         reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    FLOAT_LITERAL   reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    BOOLEAN_LITERAL reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    CHAR_LITERAL    reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    STRING_LITERAL  reduce using rule 72 (rel_op -> GREATEQ_OP .)
+    IDENTIFIER      reduce using rule 72 (rel_op -> GREATEQ_OP .)
+
+
+state 106
+
+    (73) eq_op -> EQUAL_OP .
+
+    LPAREN          reduce using rule 73 (eq_op -> EQUAL_OP .)
+    MINUS_OP        reduce using rule 73 (eq_op -> EQUAL_OP .)
+    NOT_SYMBOL      reduce using rule 73 (eq_op -> EQUAL_OP .)
+    INTEGER         reduce using rule 73 (eq_op -> EQUAL_OP .)
+    FLOAT_LITERAL   reduce using rule 73 (eq_op -> EQUAL_OP .)
+    BOOLEAN_LITERAL reduce using rule 73 (eq_op -> EQUAL_OP .)
+    CHAR_LITERAL    reduce using rule 73 (eq_op -> EQUAL_OP .)
+    STRING_LITERAL  reduce using rule 73 (eq_op -> EQUAL_OP .)
+    IDENTIFIER      reduce using rule 73 (eq_op -> EQUAL_OP .)
+
+
+state 107
+
+    (74) eq_op -> NOT_EQUAL_OP .
+
+    LPAREN          reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    MINUS_OP        reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    NOT_SYMBOL      reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    INTEGER         reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    FLOAT_LITERAL   reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    BOOLEAN_LITERAL reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    CHAR_LITERAL    reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    STRING_LITERAL  reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+    IDENTIFIER      reduce using rule 74 (eq_op -> NOT_EQUAL_OP .)
+
+
+state 108
+
+    (75) cond_op -> LOGIC_AND_OP .
+
+    LPAREN          reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    MINUS_OP        reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    NOT_SYMBOL      reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    INTEGER         reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    FLOAT_LITERAL   reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    BOOLEAN_LITERAL reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    CHAR_LITERAL    reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    STRING_LITERAL  reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+    IDENTIFIER      reduce using rule 75 (cond_op -> LOGIC_AND_OP .)
+
+
+state 109
+
+    (76) cond_op -> LOGIC_OR_OP .
+
+    LPAREN          reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    MINUS_OP        reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    NOT_SYMBOL      reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    INTEGER         reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    FLOAT_LITERAL   reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    BOOLEAN_LITERAL reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    CHAR_LITERAL    reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    STRING_LITERAL  reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+    IDENTIFIER      reduce using rule 76 (cond_op -> LOGIC_OR_OP .)
+
+
+state 110
+
+    (50) expr -> LPAREN expr . RPAREN
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    RPAREN          shift and go to state 120
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 111
+
+    (51) expr -> unary_op expr .
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+  ! shift/reduce conflict for PLUS_OP resolved as shift
+  ! shift/reduce conflict for MINUS_OP resolved as shift
+  ! shift/reduce conflict for MUL_OP resolved as shift
+  ! shift/reduce conflict for DIVIDE_OP resolved as shift
+  ! shift/reduce conflict for MOD_OP resolved as shift
+  ! shift/reduce conflict for LESS_OP resolved as shift
+  ! shift/reduce conflict for LESSEQ_OP resolved as shift
+  ! shift/reduce conflict for GREATER_OP resolved as shift
+  ! shift/reduce conflict for GREATEQ_OP resolved as shift
+  ! shift/reduce conflict for EQUAL_OP resolved as shift
+  ! shift/reduce conflict for NOT_EQUAL_OP resolved as shift
+  ! shift/reduce conflict for LOGIC_AND_OP resolved as shift
+  ! shift/reduce conflict for LOGIC_OR_OP resolved as shift
+    SEMICOLON       reduce using rule 51 (expr -> unary_op expr .)
+    RBRACKET        reduce using rule 51 (expr -> unary_op expr .)
+    RPAREN          reduce using rule 51 (expr -> unary_op expr .)
+    COMMA           reduce using rule 51 (expr -> unary_op expr .)
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+  ! PLUS_OP         [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! MINUS_OP        [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! MUL_OP          [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! DIVIDE_OP       [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! MOD_OP          [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! LESS_OP         [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! LESSEQ_OP       [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! GREATER_OP      [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! GREATEQ_OP      [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! EQUAL_OP        [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! NOT_EQUAL_OP    [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! LOGIC_AND_OP    [ reduce using rule 51 (expr -> unary_op expr .) ]
+  ! LOGIC_OR_OP     [ reduce using rule 51 (expr -> unary_op expr .) ]
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 112
+
+    (55) func_call -> IDENTIFIER LPAREN . arg_list_opt RPAREN
+    (56) arg_list_opt -> . arg_list
+    (57) arg_list_opt -> . empty
+    (58) arg_list -> . arg_list COMMA expr
+    (59) arg_list -> . expr
+    (84) empty -> .
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    RPAREN          reduce using rule 84 (empty -> .)
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    arg_list_opt                   shift and go to state 121
+    arg_list                       shift and go to state 122
+    empty                          shift and go to state 123
+    expr                           shift and go to state 124
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 113
+
+    (34) location -> IDENTIFIER LBRACKET expr RBRACKET .
+
+    ASSIGN_OP       reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    PLUS_OP         reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    MINUS_OP        reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    MUL_OP          reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    DIVIDE_OP       reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    MOD_OP          reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    LESS_OP         reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    LESSEQ_OP       reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    GREATER_OP      reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    GREATEQ_OP      reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    EQUAL_OP        reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    NOT_EQUAL_OP    reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    LOGIC_AND_OP    reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    LOGIC_OR_OP     reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    SEMICOLON       reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    RBRACKET        reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    RPAREN          reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+    COMMA           reduce using rule 34 (location -> IDENTIFIER LBRACKET expr RBRACKET .)
+
+
+state 114
+
+    (35) if_stmt -> IF_KEYWORD LPAREN expr RPAREN . block elif_part else_part_opt
+    (19) block -> . LCBRACE statement_list RCBRACE
+
+    LCBRACE         shift and go to state 31
+
+    block                          shift and go to state 125
+
+state 115
+
+    (40) while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN . block
+    (19) block -> . LCBRACE statement_list RCBRACE
+
+    LCBRACE         shift and go to state 31
+
+    block                          shift and go to state 126
+
+state 116
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON . expr SEMICOLON assignment RPAREN block
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 127
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 117
+
+    (42) io_stmt -> PRINT_KEYWORD LPAREN expr RPAREN .
+
+    SEMICOLON       reduce using rule 42 (io_stmt -> PRINT_KEYWORD LPAREN expr RPAREN .)
+
+
+state 118
+
+    (43) io_stmt -> INPUT_KEYWORD LPAREN IDENTIFIER RPAREN .
+
+    SEMICOLON       reduce using rule 43 (io_stmt -> INPUT_KEYWORD LPAREN IDENTIFIER RPAREN .)
+
+
+state 119
+
+    (49) expr -> expr bin_op expr .
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+  ! shift/reduce conflict for PLUS_OP resolved as shift
+  ! shift/reduce conflict for MINUS_OP resolved as shift
+  ! shift/reduce conflict for MUL_OP resolved as shift
+  ! shift/reduce conflict for DIVIDE_OP resolved as shift
+  ! shift/reduce conflict for MOD_OP resolved as shift
+  ! shift/reduce conflict for LESS_OP resolved as shift
+  ! shift/reduce conflict for LESSEQ_OP resolved as shift
+  ! shift/reduce conflict for GREATER_OP resolved as shift
+  ! shift/reduce conflict for GREATEQ_OP resolved as shift
+  ! shift/reduce conflict for EQUAL_OP resolved as shift
+  ! shift/reduce conflict for NOT_EQUAL_OP resolved as shift
+  ! shift/reduce conflict for LOGIC_AND_OP resolved as shift
+  ! shift/reduce conflict for LOGIC_OR_OP resolved as shift
+    SEMICOLON       reduce using rule 49 (expr -> expr bin_op expr .)
+    RBRACKET        reduce using rule 49 (expr -> expr bin_op expr .)
+    RPAREN          reduce using rule 49 (expr -> expr bin_op expr .)
+    COMMA           reduce using rule 49 (expr -> expr bin_op expr .)
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+  ! PLUS_OP         [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! MINUS_OP        [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! MUL_OP          [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! DIVIDE_OP       [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! MOD_OP          [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! LESS_OP         [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! LESSEQ_OP       [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! GREATER_OP      [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! GREATEQ_OP      [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! EQUAL_OP        [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! NOT_EQUAL_OP    [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! LOGIC_AND_OP    [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+  ! LOGIC_OR_OP     [ reduce using rule 49 (expr -> expr bin_op expr .) ]
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 120
+
+    (50) expr -> LPAREN expr RPAREN .
+
+    PLUS_OP         reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    MINUS_OP        reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    MUL_OP          reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    DIVIDE_OP       reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    MOD_OP          reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    LESS_OP         reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    LESSEQ_OP       reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    GREATER_OP      reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    GREATEQ_OP      reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    EQUAL_OP        reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    NOT_EQUAL_OP    reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    LOGIC_AND_OP    reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    LOGIC_OR_OP     reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    SEMICOLON       reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    RBRACKET        reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    RPAREN          reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+    COMMA           reduce using rule 50 (expr -> LPAREN expr RPAREN .)
+
+
+state 121
+
+    (55) func_call -> IDENTIFIER LPAREN arg_list_opt . RPAREN
+
+    RPAREN          shift and go to state 128
+
+
+state 122
+
+    (56) arg_list_opt -> arg_list .
+    (58) arg_list -> arg_list . COMMA expr
+
+    RPAREN          reduce using rule 56 (arg_list_opt -> arg_list .)
+    COMMA           shift and go to state 129
+
+
+state 123
+
+    (57) arg_list_opt -> empty .
+
+    RPAREN          reduce using rule 57 (arg_list_opt -> empty .)
+
+
+state 124
+
+    (59) arg_list -> expr .
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    COMMA           reduce using rule 59 (arg_list -> expr .)
+    RPAREN          reduce using rule 59 (arg_list -> expr .)
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 125
+
+    (35) if_stmt -> IF_KEYWORD LPAREN expr RPAREN block . elif_part else_part_opt
+    (36) elif_part -> . ELIF_KEYWORD LPAREN expr RPAREN block elif_part
+    (37) elif_part -> . empty
+    (84) empty -> .
+
+    ELIF_KEYWORD    shift and go to state 131
+    ELSE_KEYWORD    reduce using rule 84 (empty -> .)
+    RCBRACE         reduce using rule 84 (empty -> .)
+    IF_KEYWORD      reduce using rule 84 (empty -> .)
+    WHILE_KEYWORD   reduce using rule 84 (empty -> .)
+    FOR_KEYWORD     reduce using rule 84 (empty -> .)
+    PRINT_KEYWORD   reduce using rule 84 (empty -> .)
+    INPUT_KEYWORD   reduce using rule 84 (empty -> .)
+    RETURN_KEYWORD  reduce using rule 84 (empty -> .)
+    BREAK_KEYWORD   reduce using rule 84 (empty -> .)
+    CONTINUE_KEYWORD reduce using rule 84 (empty -> .)
+    LCBRACE         reduce using rule 84 (empty -> .)
+    INT_KEYWORD     reduce using rule 84 (empty -> .)
+    FLOAT_KEYWORD   reduce using rule 84 (empty -> .)
+    BOOL_KEYWORD    reduce using rule 84 (empty -> .)
+    CHAR_KEYWORD    reduce using rule 84 (empty -> .)
+    STRING_KEYWORD  reduce using rule 84 (empty -> .)
+    IDENTIFIER      reduce using rule 84 (empty -> .)
+
+    elif_part                      shift and go to state 130
+    empty                          shift and go to state 132
+
+state 126
+
+    (40) while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .
+
+    RCBRACE         reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    IF_KEYWORD      reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    WHILE_KEYWORD   reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    FOR_KEYWORD     reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    PRINT_KEYWORD   reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    INPUT_KEYWORD   reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    RETURN_KEYWORD  reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    BREAK_KEYWORD   reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    CONTINUE_KEYWORD reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    LCBRACE         reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    INT_KEYWORD     reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    FLOAT_KEYWORD   reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    BOOL_KEYWORD    reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    CHAR_KEYWORD    reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    STRING_KEYWORD  reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+    IDENTIFIER      reduce using rule 40 (while_stmt -> WHILE_KEYWORD LPAREN expr RPAREN block .)
+
+
+state 127
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr . SEMICOLON assignment RPAREN block
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    SEMICOLON       shift and go to state 133
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 128
+
+    (55) func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .
+
+    PLUS_OP         reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    MINUS_OP        reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    MUL_OP          reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    DIVIDE_OP       reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    MOD_OP          reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    LESS_OP         reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    LESSEQ_OP       reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    GREATER_OP      reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    GREATEQ_OP      reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    EQUAL_OP        reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    NOT_EQUAL_OP    reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    LOGIC_AND_OP    reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    LOGIC_OR_OP     reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    SEMICOLON       reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    RBRACKET        reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    RPAREN          reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+    COMMA           reduce using rule 55 (func_call -> IDENTIFIER LPAREN arg_list_opt RPAREN .)
+
+
+state 129
+
+    (58) arg_list -> arg_list COMMA . expr
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 134
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 130
+
+    (35) if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part . else_part_opt
+    (38) else_part_opt -> . ELSE_KEYWORD block
+    (39) else_part_opt -> . empty
+    (84) empty -> .
+
+    ELSE_KEYWORD    shift and go to state 136
+    RCBRACE         reduce using rule 84 (empty -> .)
+    IF_KEYWORD      reduce using rule 84 (empty -> .)
+    WHILE_KEYWORD   reduce using rule 84 (empty -> .)
+    FOR_KEYWORD     reduce using rule 84 (empty -> .)
+    PRINT_KEYWORD   reduce using rule 84 (empty -> .)
+    INPUT_KEYWORD   reduce using rule 84 (empty -> .)
+    RETURN_KEYWORD  reduce using rule 84 (empty -> .)
+    BREAK_KEYWORD   reduce using rule 84 (empty -> .)
+    CONTINUE_KEYWORD reduce using rule 84 (empty -> .)
+    LCBRACE         reduce using rule 84 (empty -> .)
+    INT_KEYWORD     reduce using rule 84 (empty -> .)
+    FLOAT_KEYWORD   reduce using rule 84 (empty -> .)
+    BOOL_KEYWORD    reduce using rule 84 (empty -> .)
+    CHAR_KEYWORD    reduce using rule 84 (empty -> .)
+    STRING_KEYWORD  reduce using rule 84 (empty -> .)
+    IDENTIFIER      reduce using rule 84 (empty -> .)
+
+    else_part_opt                  shift and go to state 135
+    empty                          shift and go to state 137
+
+state 131
+
+    (36) elif_part -> ELIF_KEYWORD . LPAREN expr RPAREN block elif_part
+
+    LPAREN          shift and go to state 138
+
+
+state 132
+
+    (37) elif_part -> empty .
+
+    ELSE_KEYWORD    reduce using rule 37 (elif_part -> empty .)
+    RCBRACE         reduce using rule 37 (elif_part -> empty .)
+    IF_KEYWORD      reduce using rule 37 (elif_part -> empty .)
+    WHILE_KEYWORD   reduce using rule 37 (elif_part -> empty .)
+    FOR_KEYWORD     reduce using rule 37 (elif_part -> empty .)
+    PRINT_KEYWORD   reduce using rule 37 (elif_part -> empty .)
+    INPUT_KEYWORD   reduce using rule 37 (elif_part -> empty .)
+    RETURN_KEYWORD  reduce using rule 37 (elif_part -> empty .)
+    BREAK_KEYWORD   reduce using rule 37 (elif_part -> empty .)
+    CONTINUE_KEYWORD reduce using rule 37 (elif_part -> empty .)
+    LCBRACE         reduce using rule 37 (elif_part -> empty .)
+    INT_KEYWORD     reduce using rule 37 (elif_part -> empty .)
+    FLOAT_KEYWORD   reduce using rule 37 (elif_part -> empty .)
+    BOOL_KEYWORD    reduce using rule 37 (elif_part -> empty .)
+    CHAR_KEYWORD    reduce using rule 37 (elif_part -> empty .)
+    STRING_KEYWORD  reduce using rule 37 (elif_part -> empty .)
+    IDENTIFIER      reduce using rule 37 (elif_part -> empty .)
+
+
+state 133
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON . assignment RPAREN block
+    (32) assignment -> . location ASSIGN_OP expr
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+
+    IDENTIFIER      shift and go to state 47
+
+    assignment                     shift and go to state 139
+    location                       shift and go to state 48
+
+state 134
+
+    (58) arg_list -> arg_list COMMA expr .
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    COMMA           reduce using rule 58 (arg_list -> arg_list COMMA expr .)
+    RPAREN          reduce using rule 58 (arg_list -> arg_list COMMA expr .)
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 135
+
+    (35) if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .
+
+    RCBRACE         reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    IF_KEYWORD      reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    WHILE_KEYWORD   reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    FOR_KEYWORD     reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    PRINT_KEYWORD   reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    INPUT_KEYWORD   reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    RETURN_KEYWORD  reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    BREAK_KEYWORD   reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    CONTINUE_KEYWORD reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    LCBRACE         reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    INT_KEYWORD     reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    FLOAT_KEYWORD   reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    BOOL_KEYWORD    reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    CHAR_KEYWORD    reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    STRING_KEYWORD  reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+    IDENTIFIER      reduce using rule 35 (if_stmt -> IF_KEYWORD LPAREN expr RPAREN block elif_part else_part_opt .)
+
+
+state 136
+
+    (38) else_part_opt -> ELSE_KEYWORD . block
+    (19) block -> . LCBRACE statement_list RCBRACE
+
+    LCBRACE         shift and go to state 31
+
+    block                          shift and go to state 140
+
+state 137
+
+    (39) else_part_opt -> empty .
+
+    RCBRACE         reduce using rule 39 (else_part_opt -> empty .)
+    IF_KEYWORD      reduce using rule 39 (else_part_opt -> empty .)
+    WHILE_KEYWORD   reduce using rule 39 (else_part_opt -> empty .)
+    FOR_KEYWORD     reduce using rule 39 (else_part_opt -> empty .)
+    PRINT_KEYWORD   reduce using rule 39 (else_part_opt -> empty .)
+    INPUT_KEYWORD   reduce using rule 39 (else_part_opt -> empty .)
+    RETURN_KEYWORD  reduce using rule 39 (else_part_opt -> empty .)
+    BREAK_KEYWORD   reduce using rule 39 (else_part_opt -> empty .)
+    CONTINUE_KEYWORD reduce using rule 39 (else_part_opt -> empty .)
+    LCBRACE         reduce using rule 39 (else_part_opt -> empty .)
+    INT_KEYWORD     reduce using rule 39 (else_part_opt -> empty .)
+    FLOAT_KEYWORD   reduce using rule 39 (else_part_opt -> empty .)
+    BOOL_KEYWORD    reduce using rule 39 (else_part_opt -> empty .)
+    CHAR_KEYWORD    reduce using rule 39 (else_part_opt -> empty .)
+    STRING_KEYWORD  reduce using rule 39 (else_part_opt -> empty .)
+    IDENTIFIER      reduce using rule 39 (else_part_opt -> empty .)
+
+
+state 138
+
+    (36) elif_part -> ELIF_KEYWORD LPAREN . expr RPAREN block elif_part
+    (49) expr -> . expr bin_op expr
+    (50) expr -> . LPAREN expr RPAREN
+    (51) expr -> . unary_op expr
+    (52) expr -> . literal
+    (53) expr -> . location
+    (54) expr -> . func_call
+    (77) unary_op -> . MINUS_OP
+    (78) unary_op -> . NOT_SYMBOL
+    (79) literal -> . INTEGER
+    (80) literal -> . FLOAT_LITERAL
+    (81) literal -> . BOOLEAN_LITERAL
+    (82) literal -> . CHAR_LITERAL
+    (83) literal -> . STRING_LITERAL
+    (33) location -> . IDENTIFIER
+    (34) location -> . IDENTIFIER LBRACKET expr RBRACKET
+    (55) func_call -> . IDENTIFIER LPAREN arg_list_opt RPAREN
+
+    LPAREN          shift and go to state 72
+    MINUS_OP        shift and go to state 77
+    NOT_SYMBOL      shift and go to state 78
+    INTEGER         shift and go to state 79
+    FLOAT_LITERAL   shift and go to state 80
+    BOOLEAN_LITERAL shift and go to state 81
+    CHAR_LITERAL    shift and go to state 82
+    STRING_LITERAL  shift and go to state 83
+    IDENTIFIER      shift and go to state 84
+
+    expr                           shift and go to state 141
+    unary_op                       shift and go to state 73
+    literal                        shift and go to state 74
+    location                       shift and go to state 75
+    func_call                      shift and go to state 76
+
+state 139
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment . RPAREN block
+
+    RPAREN          shift and go to state 142
+
+
+state 140
+
+    (38) else_part_opt -> ELSE_KEYWORD block .
+
+    RCBRACE         reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    IF_KEYWORD      reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    WHILE_KEYWORD   reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    FOR_KEYWORD     reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    PRINT_KEYWORD   reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    INPUT_KEYWORD   reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    RETURN_KEYWORD  reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    BREAK_KEYWORD   reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    CONTINUE_KEYWORD reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    LCBRACE         reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    INT_KEYWORD     reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    FLOAT_KEYWORD   reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    BOOL_KEYWORD    reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    CHAR_KEYWORD    reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    STRING_KEYWORD  reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+    IDENTIFIER      reduce using rule 38 (else_part_opt -> ELSE_KEYWORD block .)
+
+
+state 141
+
+    (36) elif_part -> ELIF_KEYWORD LPAREN expr . RPAREN block elif_part
+    (49) expr -> expr . bin_op expr
+    (60) bin_op -> . arith_op
+    (61) bin_op -> . rel_op
+    (62) bin_op -> . eq_op
+    (63) bin_op -> . cond_op
+    (64) arith_op -> . PLUS_OP
+    (65) arith_op -> . MINUS_OP
+    (66) arith_op -> . MUL_OP
+    (67) arith_op -> . DIVIDE_OP
+    (68) arith_op -> . MOD_OP
+    (69) rel_op -> . LESS_OP
+    (70) rel_op -> . LESSEQ_OP
+    (71) rel_op -> . GREATER_OP
+    (72) rel_op -> . GREATEQ_OP
+    (73) eq_op -> . EQUAL_OP
+    (74) eq_op -> . NOT_EQUAL_OP
+    (75) cond_op -> . LOGIC_AND_OP
+    (76) cond_op -> . LOGIC_OR_OP
+
+    RPAREN          shift and go to state 143
+    PLUS_OP         shift and go to state 97
+    MINUS_OP        shift and go to state 98
+    MUL_OP          shift and go to state 99
+    DIVIDE_OP       shift and go to state 100
+    MOD_OP          shift and go to state 101
+    LESS_OP         shift and go to state 102
+    LESSEQ_OP       shift and go to state 103
+    GREATER_OP      shift and go to state 104
+    GREATEQ_OP      shift and go to state 105
+    EQUAL_OP        shift and go to state 106
+    NOT_EQUAL_OP    shift and go to state 107
+    LOGIC_AND_OP    shift and go to state 108
+    LOGIC_OR_OP     shift and go to state 109
+
+    bin_op                         shift and go to state 92
+    arith_op                       shift and go to state 93
+    rel_op                         shift and go to state 94
+    eq_op                          shift and go to state 95
+    cond_op                        shift and go to state 96
+
+state 142
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN . block
+    (19) block -> . LCBRACE statement_list RCBRACE
+
+    LCBRACE         shift and go to state 31
+
+    block                          shift and go to state 144
+
+state 143
+
+    (36) elif_part -> ELIF_KEYWORD LPAREN expr RPAREN . block elif_part
+    (19) block -> . LCBRACE statement_list RCBRACE
+
+    LCBRACE         shift and go to state 31
+
+    block                          shift and go to state 145
+
+state 144
+
+    (41) for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .
+
+    RCBRACE         reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    IF_KEYWORD      reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    WHILE_KEYWORD   reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    FOR_KEYWORD     reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    PRINT_KEYWORD   reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    INPUT_KEYWORD   reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    RETURN_KEYWORD  reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    BREAK_KEYWORD   reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    CONTINUE_KEYWORD reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    LCBRACE         reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    INT_KEYWORD     reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    FLOAT_KEYWORD   reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    BOOL_KEYWORD    reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    CHAR_KEYWORD    reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    STRING_KEYWORD  reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+    IDENTIFIER      reduce using rule 41 (for_stmt -> FOR_KEYWORD LPAREN assignment SEMICOLON expr SEMICOLON assignment RPAREN block .)
+
+
+state 145
+
+    (36) elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block . elif_part
+    (36) elif_part -> . ELIF_KEYWORD LPAREN expr RPAREN block elif_part
+    (37) elif_part -> . empty
+    (84) empty -> .
+
+    ELIF_KEYWORD    shift and go to state 131
+    ELSE_KEYWORD    reduce using rule 84 (empty -> .)
+    RCBRACE         reduce using rule 84 (empty -> .)
+    IF_KEYWORD      reduce using rule 84 (empty -> .)
+    WHILE_KEYWORD   reduce using rule 84 (empty -> .)
+    FOR_KEYWORD     reduce using rule 84 (empty -> .)
+    PRINT_KEYWORD   reduce using rule 84 (empty -> .)
+    INPUT_KEYWORD   reduce using rule 84 (empty -> .)
+    RETURN_KEYWORD  reduce using rule 84 (empty -> .)
+    BREAK_KEYWORD   reduce using rule 84 (empty -> .)
+    CONTINUE_KEYWORD reduce using rule 84 (empty -> .)
+    LCBRACE         reduce using rule 84 (empty -> .)
+    INT_KEYWORD     reduce using rule 84 (empty -> .)
+    FLOAT_KEYWORD   reduce using rule 84 (empty -> .)
+    BOOL_KEYWORD    reduce using rule 84 (empty -> .)
+    CHAR_KEYWORD    reduce using rule 84 (empty -> .)
+    STRING_KEYWORD  reduce using rule 84 (empty -> .)
+    IDENTIFIER      reduce using rule 84 (empty -> .)
+
+    elif_part                      shift and go to state 146
+    empty                          shift and go to state 132
+
+state 146
+
+    (36) elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .
+
+    ELSE_KEYWORD    reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    RCBRACE         reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    IF_KEYWORD      reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    WHILE_KEYWORD   reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    FOR_KEYWORD     reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    PRINT_KEYWORD   reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    INPUT_KEYWORD   reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    RETURN_KEYWORD  reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    BREAK_KEYWORD   reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    CONTINUE_KEYWORD reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    LCBRACE         reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    INT_KEYWORD     reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    FLOAT_KEYWORD   reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    BOOL_KEYWORD    reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    CHAR_KEYWORD    reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    STRING_KEYWORD  reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+    IDENTIFIER      reduce using rule 36 (elif_part -> ELIF_KEYWORD LPAREN expr RPAREN block elif_part .)
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: shift/reduce conflict for PLUS_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for MINUS_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for MUL_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for MOD_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for LESS_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for LESSEQ_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for GREATER_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for GREATEQ_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for EQUAL_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for NOT_EQUAL_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for LOGIC_AND_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for LOGIC_OR_OP in state 111 resolved as shift
+WARNING: shift/reduce conflict for PLUS_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for MINUS_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for MUL_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for MOD_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for LESS_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for LESSEQ_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for GREATER_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for GREATEQ_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for EQUAL_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for NOT_EQUAL_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for LOGIC_AND_OP in state 119 resolved as shift
+WARNING: shift/reduce conflict for LOGIC_OR_OP in state 119 resolved as shift
