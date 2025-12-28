@@ -151,8 +151,8 @@ class AquaLangLexer:
     # Error handler
     def t_error(self, t):
         print(f"Illegal character '{t.value[0]}' at line {t.lineno}")
-        t.lexer.skip(1)
-
+        raise SyntaxError(f"Invalid identifier chratcater'{t.value}': (line {t.lineno})")
+        
     def __init__(self):
         self.lexer = lex.lex(module=self)
         self.tokens_found = []
