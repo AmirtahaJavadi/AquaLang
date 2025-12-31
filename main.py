@@ -54,41 +54,45 @@
 #             test_parser(prog)
 
 
+import sys
+
 from Parser.parser import parse_code
-from Lexer.Aqualang import AquaLangLexer
-import Ast.ast as ast
+from Parser.codegen import generate_intermediate_code
+from Ast.ast import draw_ast
+from ui import run_ui
+from examples import programs
+
+
 def test_compiler():
-    program = '''
-    int x;
-    int y;
 
-    func add(a, b) {
-        return a + b;
-    }
 
-    func main() {
-        x = 10;
-        y = 20;
-        int result = add(x, y);
-        if (result > 25) {
-            print("Result is greater than 25");
-        } else {
-            print("Result is less than or equal to 25");
-        }
-        return 0;
-    }
-    '''
+    for name, program in programs:
+        print(f"\n--- {name} ---")
+        ast_tree = parse_code(program)
+        if ast_tree is None:
+            print("Parsing failed.")
+            continue
 
-    # Parse and generate AST
-    ast = parse_code(program)
+        if name == "ok_1":
+            print("Generating AST...")
+            ast_file = draw_ast(ast_tree, "aqua_lang_ast")
+            print(f"AST visualization saved to: {ast_file}")
+            print("Generating intermediate code...")
+            print(generate_intermediate_code(ast_tree))
+        else:
+            print("Parse + semantic OK.")
+        if name == "ok_2":
+            print("Generating AST...")
+            ast_file = draw_ast(ast_tree, "aqua_lang_ast")
+            print(f"AST visualization saved to: {ast_file}")
+            print("Generating intermediate code...")
+            print(generate_intermediate_code(ast_tree))
+        else:
+            print("Parse + semantic OK.")
 
-    # Visualize the AST and save as an image
-    print("Generating AST...")
-    ast_file = ast.draw_ast(ast, "aqua_lang_ast")
-
-    # Print out intermediate code
-    print("Generating intermediate code...")
-    ast.generate_intermediate_code(ast)
 
 if __name__ == "__main__":
-    test_compiler()
+    if len(sys.argv) > 1 and sys.argv[1] == "--cli":
+        test_compiler()
+    else:
+        run_ui()

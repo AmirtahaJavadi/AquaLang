@@ -3,6 +3,9 @@ from Lexer.Aqualang import AquaLangLexer
 from Parser.semantic import SemanticAnalyzer
 from Parser.codegen import generate_intermediate_code
 
+tokens = AquaLangLexer.tokens
+_error_reporter = None
+
 precedence = (
     ('left', 'LOGIC_OR_OP'),
     ('left', 'LOGIC_AND_OP'),
@@ -32,9 +35,12 @@ def p_declaration(p):
 
 def p_var_decl(p):
     '''var_decl : type IDENTIFIER SEMICOLON
+                | type IDENTIFIER ASSIGN_OP expr SEMICOLON
                 | type IDENTIFIER LBRACKET INTEGER RBRACKET SEMICOLON'''
     if len(p) == 4:
         p[0] = ('var_decl', p[1], p[2])
+    elif len(p) == 6:
+        p[0] = ('var_decl', p[1], p[2], p[4])
     else:
         p[0] = ('var_decl_array', p[1], p[2], p[4])
 
@@ -135,7 +141,7 @@ def p_for_stmt(p):
 def p_io_stmt(p):
     '''io_stmt : PRINT_KEYWORD LPAREN expr RPAREN
                | INPUT_KEYWORD LPAREN IDENTIFIER RPAREN'''
-    if p[1] == 'PRINT_KEYWORD':
+    if p.slice[1].type == 'PRINT_KEYWORD':
         p[0] = ('print', p[3])
     else:
         p[0] = ('input', p[3])
@@ -245,12 +251,47 @@ def p_empty(p):
 # Error handling
 def p_error(p):
     if p:
-        print(f"Syntax error at token '{p.value}' (line {p.lineno})")
+        message = f"parser error at token '{p.value}' (line {p.lineno})"
     else:
-        print("Syntax error: unexpected end of input")
+        message = "Parser error: unexpected end of input"
+    if _error_reporter:
+        _error_reporter(message)
+    else:
+        print(message)
 
 
 def parse_code(code):
     lexer = AquaLangLexer()
     parser = yacc.yacc()
-    return parser.parse(code, lexer=lexer.lexer)
+    ast = parser.parse(code, lexer=lexer.lexer)
+    if ast is None:
+        return None
+    analyzer = SemanticAnalyzer()
+    try:
+        analyzer.analyze(ast)
+    except Exception as exc:
+        print(str(exc))
+        return None
+    return ast
+
+def parse_code_with_diagnostics(code):
+    lexer = AquaLangLexer()
+    parser = yacc.yacc()
+    errors = []
+    global _error_reporter
+    _error_reporter = errors.append
+    try:
+        ast = parser.parse(code, lexer=lexer.lexer)
+    except SyntaxError as exc:
+        errors.append(str(exc))
+        ast = None
+    finally:
+        _error_reporter = None
+    if ast is None:
+        return None, errors
+    analyzer = SemanticAnalyzer()
+    try:
+        analyzer.analyze(ast)
+    except Exception as exc:
+        errors.append(str(exc))
+    return ast, errors

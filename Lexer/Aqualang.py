@@ -5,7 +5,7 @@ reserved = {
         'break': 'BREAK_KEYWORD',
         'continue': 'CONTINUE_KEYWORD',
         'print': 'PRINT_KEYWORD',
-        'Input': 'INPUT_KEYWORD',  # note: capital 'I'
+        'input': 'INPUT_KEYWORD',
         'bool': 'BOOL_KEYWORD',
         'char': 'CHAR_KEYWORD',
         'string': 'STRING_KEYWORD',
@@ -64,19 +64,18 @@ class AquaLangLexer:
     reserved = reserved
     tokens = tokens
     # Simple tokens (regex as strings)
+    t_EQUAL_OP = r'=='
+    t_NOT_EQUAL_OP = r'!='
+    t_LESSEQ_OP = r'<='
+    t_GREATEQ_OP = r'>='
     t_ASSIGN_OP = r'='
+    t_LESS_OP = r'<'
+    t_GREATER_OP = r'>'
     t_PLUS_OP = r'\+'
     t_MINUS_OP = r'-'
     t_MUL_OP = r'\*'
     t_DIVIDE_OP = r'/'
     t_MOD_OP = r'%'
-
-    t_EQUAL_OP = r'=='
-    t_NOT_EQUAL_OP = r'!='
-    t_LESS_OP = r'<'
-    t_LESSEQ_OP = r'<='
-    t_GREATER_OP = r'>'
-    t_GREATEQ_OP = r'>='
 
     t_LOGIC_AND_OP = r'&&'
     t_LOGIC_OR_OP = r'\|\|'
@@ -93,7 +92,8 @@ class AquaLangLexer:
 
     def t_INVALID_IDENTIFIER_STARTING_WITH_DIGIT(self, t):
         r'[0-9]+[a-zA-Z_][a-zA-Z0-9_]*'
-        raise SyntaxError(f"Invalid identifier '{t.value}': identifiers cannot start with a digit (line {t.lineno})")
+        print(f"Invalid identifier syntax error '{t.value}': identifiers cannot start with a digit (line {t.lineno})")
+        #raise SyntaxError(f"Invalid identifier '{t.value}': identifiers cannot start with a digit (line {t.lineno})")
 
     # Complex tokens (must be methods with self)
     def t_FLOAT_LITERAL(self, t):
